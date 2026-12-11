@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, Line, Pattern, RadialGradient, Rect, Stop } from "react-native-svg";
 import { exportNodeAsPng } from "@/lib/exportImage";
 import { toast } from "@/lib/toast";
 import { FLOOR_MARGIN, useDeskStore, type Lighting } from "@/store/useDeskStore";
@@ -30,15 +30,15 @@ function ToolButton({ icon, text, label, onPress, disabled, active, danger }: { 
       accessibilityLabel={label}
       accessibilityState={{ disabled, selected: active }}
       hitSlop={4}
-      className={`h-8 items-center justify-center rounded-full ${text ? "px-2.5" : "w-8"} ${active ? "bg-zinc-100" : "active:bg-white/10"} ${disabled ? "opacity-30" : ""}`}
+      className={`h-8 items-center justify-center rounded-full ${text ? "px-2.5" : "w-8"} ${active ? "bg-zinc-100" : "active:bg-zinc-800"} ${disabled ? "opacity-30" : ""}`}
     >
-      {icon && <Ionicons name={icon} size={16} color={active ? "#18181b" : danger ? "#fca5a5" : "#e4e4e7"} />}
+      {icon && <Ionicons name={icon} size={16} color={active ? "#ffffff" : danger ? "#dc2626" : "#33373d"} />}
       {text && <Text className={`text-xs font-bold ${active ? "text-zinc-900" : "text-zinc-200"}`}>{text}</Text>}
     </Pressable>
   );
 }
 
-const pill = "absolute top-2 flex-row items-center rounded-full border border-white/10 bg-black/55 p-0.5";
+const pill = "absolute top-2 flex-row items-center rounded-full border border-zinc-700 bg-zinc-900 p-0.5";
 
 interface Props {
   selectedId: string | null;
@@ -66,16 +66,16 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
 
   const onLayout = (e: LayoutChangeEvent) => setSize(e.nativeEvent.layout);
 
-  // 책상과 둘레 바닥(양옆·앞 FLOOR_MARGIN)이 화면에 들어오도록 cm → px 축척 계산
-  const fullW = desk.width + FLOOR_MARGIN * 2;
-  const fullD = desk.depth + FLOOR_MARGIN;
-  const scale = size.width > 0 ? Math.max(0.1, Math.min((size.width - PAD * 2) / fullW, (size.height - PAD_TOP - PAD) / fullD)) : 0;
+  // 책상을 크게: 양옆·앞 바닥은 절반쯤(책상 옆 제품이 보일 만큼)만 화면에 들어오면 됨. 위아래는 도구 버튼 높이만큼 비움
+  const side = FLOOR_MARGIN * 0.6;
+  const scale = size.width > 0 ? Math.max(0.1, Math.min((size.width - PAD * 2) / (desk.width + side * 2), (size.height - PAD_TOP * 2) / desk.depth)) : 0;
   const dw = desk.width * scale;
   const dd = desk.depth * scale;
   const mp = FLOOR_MARGIN * scale;
   const left = (size.width - dw) / 2;
-  const top = PAD_TOP + (size.height - PAD_TOP - PAD - fullD * scale) / 2;
+  const top = (size.height - dd) / 2; // 책상을 세로 가운데에
   const room = LIGHTING[lighting].room;
+  const grid = lighting === "day" ? "#000" : "#fff"; // 밝은 바닥엔 검은 선, 어두운 조명엔 흰 선
 
   const saveImage = async () => {
     if (Platform.OS !== "web") return toast("이미지 저장은 웹과 맥 앱에서 쓸 수 있어요");
@@ -116,6 +116,23 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
 
           {scale > 0 && (
             <>
+              {/* 평면도 바닥: 10cm 격자(굵은 선 50cm), 책상 모서리에 맞춤 */}
+              <Svg pointerEvents="none" width="100%" height="100%" style={StyleSheet.absoluteFill}>
+                <Defs>
+                  <Pattern id="floorGrid" patternUnits="userSpaceOnUse" x={left} y={top} width={50 * scale} height={50 * scale}>
+                    {[1, 2, 3, 4].map((k) => (
+                      <Line key={`v${k}`} x1={k * 10 * scale} y1={0} x2={k * 10 * scale} y2={50 * scale} stroke={grid} strokeOpacity={0.05} strokeWidth={1} />
+                    ))}
+                    {[1, 2, 3, 4].map((k) => (
+                      <Line key={`h${k}`} x1={0} y1={k * 10 * scale} x2={50 * scale} y2={k * 10 * scale} stroke={grid} strokeOpacity={0.05} strokeWidth={1} />
+                    ))}
+                    <Line x1={0.5} y1={0} x2={0.5} y2={50 * scale} stroke={grid} strokeOpacity={0.1} strokeWidth={1} />
+                    <Line x1={0} y1={0.5} x2={50 * scale} y2={0.5} stroke={grid} strokeOpacity={0.1} strokeWidth={1} />
+                  </Pattern>
+                </Defs>
+                <Rect x={0} y={0} width="100%" height="100%" fill="url(#floorGrid)" />
+              </Svg>
+
               <Text pointerEvents="none" className="absolute text-center text-[11px] text-zinc-500" style={{ left, width: dw, top: top - 20 }}>
                 {desk.width} cm
               </Text>
@@ -130,7 +147,7 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
               {/* 책상 둘레 바닥: 제품을 둘 수 있는 곳 (점선) */}
               <View
                 pointerEvents="none"
-                style={{ position: "absolute", left: left - mp, top, width: dw + mp * 2, height: dd + mp, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(255,255,255,0.08)", borderTopWidth: 0, borderBottomLeftRadius: 8, borderBottomRightRadius: 8 }}
+                style={{ position: "absolute", left: left - mp, top, width: dw + mp * 2, height: dd + mp, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(0,0,0,0.12)", borderTopWidth: 0, borderBottomLeftRadius: 8, borderBottomRightRadius: 8 }}
               />
 
               {/* 책상 상판 (좌표계 원점 = 책상 좌상단) */}
@@ -173,8 +190,8 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
               {/* 빈 책상: 시작 안내 */}
               {deskItems.length === 0 && !exporting && (
                 <View pointerEvents="box-none" style={{ position: "absolute", left, top, width: dw, height: dd, alignItems: "center", justifyContent: "center" }}>
-                  <View className="items-center rounded-2xl bg-black/55 px-5 py-4">
-                    <Text className="text-sm font-semibold text-white">빈 책상이에요</Text>
+                  <View className="items-center rounded-2xl border border-zinc-700 bg-zinc-900 px-5 py-4">
+                    <Text className="text-sm font-semibold text-zinc-100">빈 책상이에요</Text>
                     <Text className="mt-1 text-xs text-zinc-300">장비를 추가하거나, 완성된 셋업으로 시작해 보세요</Text>
                     <Pressable
                       onPress={() => router.navigate("/setup")}
@@ -182,7 +199,7 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
                       accessibilityLabel="추천 셋업으로 시작하기"
                       className="mt-3 flex-row items-center rounded-full bg-indigo-500 px-4 py-2 active:bg-indigo-600"
                     >
-                      <Ionicons name="sparkles" size={14} color="#fff" />
+                      <Ionicons name="albums-outline" size={14} color="#fff" />
                       <Text className="ml-1.5 text-xs font-semibold text-white">추천 셋업으로 시작하기</Text>
                     </Pressable>
                   </View>
@@ -199,8 +216,8 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
       {exporting ? (
         // 저장 이미지에만 들어가는 표시
         <View pointerEvents="none" className="absolute bottom-3 right-4 flex-row items-center">
-          <Text className="text-xs font-bold tracking-wide text-white/70">DeskBoard</Text>
-          <Text className="ml-2 text-[11px] text-white/45">
+          <Text className="text-xs font-bold tracking-wide text-zinc-400">DeskBoard</Text>
+          <Text className="ml-2 text-[11px] text-zinc-500">
             {desk.width}×{desk.depth}cm · 장비 {deskItems.length}개
           </Text>
         </View>
@@ -210,7 +227,7 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
           <View className={`${pill} left-2`}>
             <ToolButton icon="arrow-undo" label="되돌리기" onPress={undo} disabled={!canUndo} />
             <ToolButton icon="arrow-redo" label="다시하기" onPress={redo} disabled={!canRedo} />
-            <View className="mx-0.5 h-4 w-px bg-white/15" />
+            <View className="mx-0.5 h-4 w-px bg-zinc-700" />
             <ToolButton icon="image-outline" label="이미지로 저장" onPress={saveImage} disabled={deskItems.length === 0} />
             <ToolButton icon="list-outline" label="제품 목록" onPress={() => setListOpen(true)} disabled={deskItems.length === 0} />
             <ToolButton icon="trash-outline" label="책상 비우기" onPress={onRequestClear} disabled={deskItems.length === 0} danger />
@@ -219,7 +236,7 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
           {/* 오른쪽 위: 2D/3D 보기 · 조명 분위기 (낮 · 저녁 · 밤) */}
           <View className={`${pill} right-2`}>
             <ToolButton text="3D" label={view3d ? "위에서 보기(2D)로 전환" : "3D로 보기"} onPress={() => setView3d((v) => !v)} active={view3d} />
-            <View className="mx-0.5 h-4 w-px bg-white/15" />
+            <View className="mx-0.5 h-4 w-px bg-zinc-700" />
             {LIGHTING_ORDER.map((l) => (
               <ToolButton key={l} icon={LIGHTING[l].icon} label={`조명 ${LIGHTING[l].label}`} onPress={() => setLighting(l)} active={l === lighting} />
             ))}

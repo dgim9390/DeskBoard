@@ -45,10 +45,10 @@ export function Toast() {
       >
         {/* Animated.View에는 className이 안 먹으므로 안쪽 View에 스타일 */}
         <View
-          className="mx-4 flex-row items-center rounded-2xl border border-white/10 bg-zinc-800 py-2.5 pl-4 pr-2"
+          className="mx-4 flex-row items-center rounded-2xl border border-zinc-700 bg-zinc-900 py-2.5 pl-4 pr-2"
           style={{
             shadowColor: "#000",
-            shadowOpacity: 0.4,
+            shadowOpacity: 0.12,
             shadowRadius: 16,
             shadowOffset: { width: 0, height: 6 },
           }}
@@ -59,7 +59,7 @@ export function Toast() {
                 current.icon as React.ComponentProps<typeof Ionicons>["name"]
               }
               size={16}
-              color="#a5b4fc"
+              color="#0c7fc2"
               style={{ marginRight: 8 }}
             />
           )}

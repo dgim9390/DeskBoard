@@ -28,18 +28,18 @@ export function CenterGuides({ left, top, width, height, g }: { left: number; to
   return (
     <Animated.View pointerEvents="none" style={[{ position: "absolute", left, top, width, height }, base]}>
       <Svg width={width} height={height} style={ABS}>
-        <Line x1={cx} y1={0} x2={cx} y2={height} stroke="#fff" strokeOpacity={0.7} strokeWidth={1} strokeDasharray="6 5" />
-        <Line x1={0} y1={cy} x2={width} y2={cy} stroke="#fff" strokeOpacity={0.7} strokeWidth={1} strokeDasharray="6 5" />
-        <Circle cx={cx} cy={cy} r={3} fill="#fff" fillOpacity={0.8} />
+        <Line x1={cx} y1={0} x2={cx} y2={height} stroke="#1592d8" strokeOpacity={0.7} strokeWidth={1} strokeDasharray="6 5" />
+        <Line x1={0} y1={cy} x2={width} y2={cy} stroke="#1592d8" strokeOpacity={0.7} strokeWidth={1} strokeDasharray="6 5" />
+        <Circle cx={cx} cy={cy} r={3} fill="#1592d8" fillOpacity={0.8} />
       </Svg>
       <Animated.View style={[ABS, { width, height }, vHi]}>
         <Svg width={width} height={height}>
-          <Line x1={cx} y1={0} x2={cx} y2={height} stroke="#818cf8" strokeWidth={2} />
+          <Line x1={cx} y1={0} x2={cx} y2={height} stroke="#2b9fe6" strokeWidth={2} />
         </Svg>
       </Animated.View>
       <Animated.View style={[ABS, { width, height }, hHi]}>
         <Svg width={width} height={height}>
-          <Line x1={0} y1={cy} x2={width} y2={cy} stroke="#818cf8" strokeWidth={2} />
+          <Line x1={0} y1={cy} x2={width} y2={cy} stroke="#2b9fe6" strokeWidth={2} />
         </Svg>
       </Animated.View>
     </Animated.View>

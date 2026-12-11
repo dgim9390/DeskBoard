@@ -27,7 +27,7 @@ function Btn({
 }) {
   const cls =
     tone === "primary" ? "bg-indigo-500 active:bg-indigo-600" : tone === "danger" ? "border border-zinc-700 active:bg-zinc-800" : "border border-zinc-700 active:bg-zinc-800";
-  const color = tone === "primary" ? "#fff" : tone === "danger" ? "#f87171" : "#d4d4d8";
+  const color = tone === "primary" ? "#fff" : tone === "danger" ? "#dc2626" : "#4b5058";
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} className={`flex-row items-center rounded-lg px-3 py-2 ${cls}`}>
       <Ionicons name={icon} size={15} color={color} />
@@ -72,11 +72,11 @@ export default function SetupScreen() {
     <View>
       {/* 저장 위치 안내 */}
       <View className={`mb-3 flex-row items-center rounded-xl px-3 py-2.5 ${user ? "bg-emerald-500/10" : "bg-zinc-900"}`}>
-        <Ionicons name={user ? "cloud-done-outline" : "phone-portrait-outline"} size={16} color={user ? "#6ee7b7" : "#a1a1aa"} />
+        <Ionicons name={user ? "cloud-done-outline" : "phone-portrait-outline"} size={16} color={user ? "#059669" : "#6b7280"} />
         <Text className={`ml-2 flex-1 text-xs leading-4 ${user ? "text-emerald-300" : "text-zinc-400"}`}>
           {user ? `${user.email} 계정에 저장돼요. 다른 기기에서도 로그인하면 불러올 수 있어요.` : "지금은 이 기기에만 저장돼요. 왼쪽 위에서 로그인하면 계정에 저장돼요."}
         </Text>
-        {cloudLoading && <ActivityIndicator size="small" color="#6ee7b7" />}
+        {cloudLoading && <ActivityIndicator size="small" color="#059669" />}
       </View>
       {syncError && (
         <View className="mb-3 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2.5">
@@ -89,7 +89,7 @@ export default function SetupScreen() {
         <View className="flex-row items-end justify-between">
           <View>
             <Text className="text-sm text-zinc-400">현재 배치</Text>
-            <Text className="mt-1 text-3xl font-bold text-white">장비 {deskItems.length}개</Text>
+            <Text className="mt-1 text-3xl font-bold text-zinc-100">장비 {deskItems.length}개</Text>
             <Text className="mt-1 text-xs text-zinc-500">
               책상 {desk.width}×{desk.depth}cm
             </Text>
@@ -105,8 +105,8 @@ export default function SetupScreen() {
             value={name}
             onChangeText={setName}
             placeholder={`셋업 ${savedSetups.length + 1}`}
-            placeholderTextColor="#52525b"
-            className="mr-2 h-10 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-sm text-white"
+            placeholderTextColor="#b4b9bf"
+            className="mr-2 h-10 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-sm text-zinc-100"
             accessibilityLabel="셋업 이름"
             returnKeyType="done"
             onSubmitEditing={() => {
@@ -135,7 +135,7 @@ export default function SetupScreen() {
       <Text className="mb-2 text-base font-bold text-zinc-100">저장된 셋업 {savedSetups.length > 0 ? savedSetups.length : ""}</Text>
       {savedSetups.length === 0 && (
         <View className="mb-4 items-center rounded-2xl border border-dashed border-zinc-800 py-8">
-          <Ionicons name="albums-outline" size={28} color="#52525b" />
+          <Ionicons name="albums-outline" size={28} color="#b4b9bf" />
           <Text className="mt-2 text-sm text-zinc-500">아직 저장한 셋업이 없어요. 위에서 현재 배치를 저장해 보세요.</Text>
         </View>
       )}
@@ -157,7 +157,7 @@ export default function SetupScreen() {
                     renameSetup(x.id, editing.name);
                     setEditing(null);
                   }}
-                  className="mr-2 h-9 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2 text-base text-white"
+                  className="mr-2 h-9 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2 text-base text-zinc-100"
                   accessibilityLabel="셋업 이름 수정"
                 />
               ) : (
@@ -165,7 +165,7 @@ export default function SetupScreen() {
                   <Text className="text-base font-semibold text-zinc-100" numberOfLines={1}>
                     {x.name}
                   </Text>
-                  <Ionicons name="pencil" size={12} color="#71717a" style={{ marginLeft: 6 }} />
+                  <Ionicons name="pencil" size={12} color="#8a9099" style={{ marginLeft: 6 }} />
                 </Pressable>
               )}
               {isActive && (

@@ -69,21 +69,21 @@ export function Desk3DView({ selectedId, onSelect, hideUi }: Props) {
       <View ref={hostRef} style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }} />
       {status !== "ready" && (
         <View pointerEvents="none" className="absolute inset-0 items-center justify-center">
-          {status === "loading" ? <ActivityIndicator color="#a5b4fc" /> : <Text className="text-sm text-zinc-400">이 기기에서는 3D를 표시할 수 없어요</Text>}
+          {status === "loading" ? <ActivityIndicator color="#0c7fc2" /> : <Text className="text-sm text-zinc-400">이 기기에서는 3D를 표시할 수 없어요</Text>}
         </View>
       )}
       {status === "ready" && !hideUi && (
         <>
-          <View pointerEvents="none" className="absolute bottom-3 left-3 rounded-full bg-black/45 px-3 py-1.5">
-            <Text className="text-[11px] text-zinc-300">빈 곳을 끌어 돌리기 · 제품을 끌어 옮기기 · Shift+끌기로 높이 · 스크롤로 확대</Text>
+          <View pointerEvents="none" className="absolute bottom-3 left-3 rounded-full bg-zinc-900/90 px-3 py-1.5">
+            <Text className="text-[11px] text-zinc-400">빈 곳을 끌어 돌리기 · 제품을 끌어 옮기기 · Shift+끌기로 높이 · 스크롤로 확대</Text>
           </View>
           <Pressable
             onPress={() => engine.current?.resetView()}
             accessibilityRole="button"
             accessibilityLabel="시점 처음으로"
-            className="absolute bottom-3 right-3 h-8 flex-row items-center rounded-full border border-white/10 bg-black/55 px-3 active:bg-white/10"
+            className="absolute bottom-3 right-3 h-8 flex-row items-center rounded-full border border-zinc-700 bg-zinc-900 px-3 active:bg-zinc-800"
           >
-            <Ionicons name="scan-outline" size={14} color="#e4e4e7" />
+            <Ionicons name="scan-outline" size={14} color="#33373d" />
             <Text className="ml-1 text-xs text-zinc-200">시점 초기화</Text>
           </Pressable>
         </>

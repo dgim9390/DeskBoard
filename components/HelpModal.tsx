@@ -63,19 +63,19 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
 export function HelpModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable className="flex-1 items-center justify-center bg-black/60 px-6" onPress={onClose} accessibilityLabel="닫기">
+      <Pressable className="flex-1 items-center justify-center bg-black/30 px-6" onPress={onClose} accessibilityLabel="닫기">
         <Pressable className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-900" style={{ maxHeight: "85%" }} onPress={() => {}}>
           <View className="flex-row items-center border-b border-zinc-800 px-5 py-4">
-            <Text className="flex-1 text-lg font-bold text-white">DeskBoard 사용법</Text>
+            <Text className="flex-1 text-lg font-bold text-zinc-100">DeskBoard 사용법</Text>
             <Pressable onPress={onClose} hitSlop={8} accessibilityRole="button" accessibilityLabel="닫기">
-              <Ionicons name="close" size={20} color="#a1a1aa" />
+              <Ionicons name="close" size={20} color="#6b7280" />
             </Pressable>
           </View>
           <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
             {SECTIONS.map((s) => (
               <View key={s.title}>
                 <View className="flex-row items-center">
-                  <Ionicons name={s.icon} size={16} color="#a5b4fc" />
+                  <Ionicons name={s.icon} size={16} color="#0c7fc2" />
                   <Text className="ml-1.5 text-sm font-semibold text-zinc-100">{s.title}</Text>
                 </View>
                 {s.lines.map((l) => (

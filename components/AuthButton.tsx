@@ -25,7 +25,7 @@ export function AuthButton() {
             <Text className="text-xs font-bold text-indigo-200">{user.email.slice(0, 1).toUpperCase()}</Text>
           </View>
           <Pressable onPress={() => setConfirmOut(true)} accessibilityRole="button" accessibilityLabel="로그아웃" hitSlop={6} className={`${pill} border border-zinc-700 active:bg-zinc-800`}>
-            <Ionicons name="log-out-outline" size={14} color="#d4d4d8" />
+            <Ionicons name="log-out-outline" size={14} color="#4b5058" />
             <Text className="ml-1 text-xs font-semibold text-zinc-300">로그아웃</Text>
           </Pressable>
         </>
@@ -33,7 +33,7 @@ export function AuthButton() {
         <>
           {/* 회원가입은 로그인 창 안에서 전환 */}
           <Pressable onPress={() => setMode("login")} accessibilityRole="button" accessibilityLabel="로그인" hitSlop={6} className={`${pill} border border-zinc-700 active:bg-zinc-800`}>
-            <Ionicons name="person-circle-outline" size={15} color="#d4d4d8" />
+            <Ionicons name="person-circle-outline" size={15} color="#4b5058" />
             <Text className="ml-1 text-xs font-semibold text-zinc-200">로그인</Text>
           </Pressable>
         </>

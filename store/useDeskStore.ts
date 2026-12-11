@@ -18,7 +18,7 @@ export type ProductKind =
   | "soundbar" | "mic-arm" | "desk-organizer" | "power-strip" | "trackpad" | "macro-pad" | "mouse-pad"
   | "plant" | "mug" | "clock" | "humidifier" | "notebook-pad" | "speaker-stand"
   // 책상 세팅 확장
-  | "pc-tower" | "mini-pc" | "webcam" | "gamepad" | "numpad" | "drawing-tablet" | "audio-interface"
+  | "pc-tower" | "mini-pc" | "webcam" | "gamepad" | "handheld" | "console" | "numpad" | "drawing-tablet" | "audio-interface"
   | "key-light" | "mood-light" | "candle" | "desk-shelf" | "pen-cup" | "books" | "photo-frame" | "calendar"
   | "earbuds" | "tumbler" | "desk-fan"
   // 사용자가 링크로 추가한 제품: 제품 사진 그대로(photo) 또는 이름이 적힌 상자(generic)

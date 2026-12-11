@@ -194,7 +194,7 @@ export function DraggableItem({ item, scale, originX, originY, deskWidthPx, desk
           {selected && (
             <View
               pointerEvents="none"
-              style={{ position: "absolute", left: -3, top: -3, right: -3, bottom: -3, borderWidth: 2, borderColor: "#fff", borderRadius: 6 }}
+              style={{ position: "absolute", left: -3, top: -3, right: -3, bottom: -3, borderWidth: 2, borderColor: "#1592d8", borderRadius: 6 }}
             />
           )}
           {selected && showBadge && (
@@ -216,7 +216,7 @@ export function DraggableItem({ item, scale, originX, originY, deskWidthPx, desk
         <GestureDetector gesture={rotate}>
           <Animated.View
             accessibilityLabel="회전"
-            style={[handleBase, { backgroundColor: "#6366f1", borderWidth: 2, borderColor: "#fff" }, rotateStyle]}
+            style={[handleBase, { backgroundColor: "#1592d8", borderWidth: 2, borderColor: "#fff" }, rotateStyle]}
           >
             <Ionicons name="refresh" size={14} color="white" />
           </Animated.View>

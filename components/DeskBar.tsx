@@ -49,14 +49,14 @@ function Swatch({ color, label, on, onPress }: { color: string; label: string; o
       accessibilityState={{ selected: on }}
       hitSlop={4}
       className="mr-1.5 h-7 w-7 items-center justify-center rounded-full"
-      style={{ borderWidth: 2, borderColor: on ? "#818cf8" : "transparent" }}
+      style={{ borderWidth: 2, borderColor: on ? "#2b9fe6" : "transparent" }}
     >
       <View
         className="h-5 w-5 rounded-full"
         style={{
           backgroundColor: color,
           borderWidth: 1,
-          borderColor: "#52525b",
+          borderColor: "#b4b9bf",
         }}
       />
     </Pressable>
@@ -81,12 +81,12 @@ export function DeskBar() {
         accessibilityLabel={open ? "책상 설정 접기" : "책상 설정 펼치기"}
         className="flex-row items-center py-0.5"
       >
-        <Ionicons name="options-outline" size={16} color="#a1a1aa" />
+        <Ionicons name="options-outline" size={16} color="#6b7280" />
         <Text className="ml-1.5 text-sm font-semibold text-zinc-100">책상 설정</Text>
         <Text className="ml-2 flex-1 text-xs text-zinc-500" numberOfLines={1}>
           {desk.width}×{desk.depth}cm · {MATERIALS[material].label}
         </Text>
-        <Ionicons name={open ? "chevron-up" : "chevron-down"} size={16} color="#a1a1aa" />
+        <Ionicons name={open ? "chevron-up" : "chevron-down"} size={16} color="#6b7280" />
       </Pressable>
 
       {open && (

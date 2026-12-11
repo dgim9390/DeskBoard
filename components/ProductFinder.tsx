@@ -133,7 +133,7 @@ export function ProductFinder() {
         ) : (
           <Pressable onPress={() => setMoreOpen(true)} accessibilityRole="button" className="mb-2 flex-row items-center self-start py-1">
             <Text className="text-xs text-zinc-400">브랜드 · 책상 크기 조건</Text>
-            <Ionicons name="chevron-down" size={12} color="#a1a1aa" style={{ marginLeft: 4 }} />
+            <Ionicons name="chevron-down" size={12} color="#6b7280" style={{ marginLeft: 4 }} />
           </Pressable>
         )}
       </View>
@@ -164,7 +164,7 @@ export function ProductFinder() {
             .join(" · ");
           return (
             <View key={p.id} className="flex-row rounded-2xl border border-zinc-800 bg-zinc-900 p-3">
-              <View className="mr-3 h-20 w-24 items-center justify-center rounded-xl bg-[#b98e63]">
+              <View className="mr-3 h-20 w-24 items-center justify-center rounded-xl bg-[#eef0f3]">
                 <ProductImage kind={p.kind} width={84} height={64} color={p.color} />
               </View>
               <View className="flex-1">
@@ -197,7 +197,7 @@ export function ProductFinder() {
                     accessibilityLabel={`${p.name} 쿠팡에서 찾기`}
                     className="flex-row items-center rounded-lg border border-zinc-700 px-2.5 py-1.5 active:bg-zinc-800"
                   >
-                    <Ionicons name="cart-outline" size={14} color="#d4d4d8" />
+                    <Ionicons name="cart-outline" size={14} color="#4b5058" />
                     <Text className="ml-1 text-xs text-zinc-300">쿠팡에서 찾기</Text>
                   </Pressable>
                 </View>

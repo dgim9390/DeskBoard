@@ -18,12 +18,12 @@ export function ProductListModal({ visible, items, onClose }: { visible: boolean
   ]);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable className="flex-1 items-center justify-center bg-black/60 px-6" onPress={onClose} accessibilityLabel="닫기">
+      <Pressable className="flex-1 items-center justify-center bg-black/30 px-6" onPress={onClose} accessibilityLabel="닫기">
         <Pressable className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-900" style={{ maxHeight: "85%" }} onPress={() => {}}>
           <View className="flex-row items-center border-b border-zinc-800 px-5 py-4">
-            <Text className="flex-1 text-lg font-bold text-white">이 셋업의 제품 {rows.length}개</Text>
+            <Text className="flex-1 text-lg font-bold text-zinc-100">이 셋업의 제품 {rows.length}개</Text>
             <Pressable onPress={onClose} hitSlop={8} accessibilityRole="button" accessibilityLabel="닫기">
-              <Ionicons name="close" size={20} color="#a1a1aa" />
+              <Ionicons name="close" size={20} color="#6b7280" />
             </Pressable>
           </View>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 8 }}>

@@ -66,7 +66,7 @@ export default function SimulatorScreen() {
             hitSlop={8}
             className="h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 active:bg-zinc-800"
           >
-            <Ionicons name="help" size={16} color="#d4d4d8" />
+            <Ionicons name="help" size={16} color="#4b5058" />
           </Pressable>
           <Pressable
           onPress={() => setSaveOpen(true)}
@@ -75,7 +75,7 @@ export default function SimulatorScreen() {
           hitSlop={8}
           className={`flex-row items-center rounded-lg px-3 py-1.5 ${justSaved ? "bg-emerald-500/20" : "bg-indigo-500 active:bg-indigo-600"}`}
         >
-          <Ionicons name={justSaved ? "checkmark" : "save-outline"} size={15} color={justSaved ? "#6ee7b7" : "#fff"} />
+          <Ionicons name={justSaved ? "checkmark" : "save-outline"} size={15} color={justSaved ? "#059669" : "#fff"} />
           <Text className={`ml-1 text-sm font-semibold ${justSaved ? "text-emerald-300" : "text-white"}`}>{justSaved ? "저장됨" : "저장"}</Text>
           </Pressable>
         </View>

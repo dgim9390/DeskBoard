@@ -16,7 +16,7 @@ export function TemplateGallery() {
     useDeskStore.getState().applyTemplate({ desk: t.desk, items: t.items });
     router.navigate("/");
     toast(`'${t.name}' 불러왔어요`, {
-      icon: "sparkles",
+      icon: "albums-outline",
       action: { label: "되돌리기", onPress: () => useDeskStore.getState().undo() },
     });
   };
@@ -32,7 +32,7 @@ export function TemplateGallery() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 2 }} snapToInterval={CARD_W + 12} decelerationRate="fast">
         {TEMPLATES.map((t) => (
           <View key={t.id} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900" style={{ width: CARD_W }}>
-            <View className="items-center justify-center bg-black/40 py-3">
+            <View className="items-center justify-center bg-zinc-950 py-3">
               <SetupPreview desk={t.desk} items={previewItems(t)} width={CARD_W - 24} />
             </View>
             <View className="p-3">
@@ -42,11 +42,11 @@ export function TemplateGallery() {
               </Text>
               <View className="mt-2 flex-row" style={{ gap: 4 }}>
                 {t.tags.map((tag) => (
-                  <View key={tag} className="rounded-full bg-white/5 px-2 py-0.5">
+                  <View key={tag} className="rounded-full bg-zinc-800 px-2 py-0.5">
                     <Text className="text-[10px] text-zinc-400">#{tag}</Text>
                   </View>
                 ))}
-                <View className="rounded-full bg-white/5 px-2 py-0.5">
+                <View className="rounded-full bg-zinc-800 px-2 py-0.5">
                   <Text className="text-[10px] text-zinc-400">
                     {t.desk.width}×{t.desk.depth}cm
                   </Text>
@@ -58,7 +58,7 @@ export function TemplateGallery() {
                 accessibilityLabel={`${t.name} 셋업으로 시작`}
                 className="mt-3 flex-row items-center justify-center rounded-lg bg-indigo-500 py-2 active:bg-indigo-600"
               >
-                <Ionicons name="sparkles" size={13} color="#fff" />
+                <Ionicons name="arrow-forward" size={13} color="#fff" />
                 <Text className="ml-1.5 text-xs font-semibold text-white">이 셋업으로 시작</Text>
               </Pressable>
             </View>

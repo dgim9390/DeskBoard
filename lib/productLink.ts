@@ -135,6 +135,8 @@ const RULES: { re: RegExp; kind: ProductKind; category: Category }[] = [
   { re: /오디오\s*인터페이스|audio\s*interface|\bdac\b|앰프|scarlett|focusrite/i, kind: "audio-interface", category: "accessory" },
   { re: /드로잉\s*태블릿|펜\s*태블릿|타블렛|wacom|와콤|drawing\s*tablet|pen\s*tablet/i, kind: "drawing-tablet", category: "accessory" },
   { re: /숫자\s*키\s*패드|텐\s*키|넘패드|numpad|number\s*pad|numeric\s*keypad/i, kind: "numpad", category: "keyboard" },
+  { re: /스팀\s*덱|steam\s*deck|닌텐도\s*스위치|nintendo\s*switch|rog\s*ally|레기온\s*고|legion\s*go|ps\s*포탈|playstation\s*portal|휴대용\s*게임기|handheld/i, kind: "handheld", category: "accessory" },
+  { re: /ps5|플레이스테이션\s*5|playstation\s*5|xbox\s*(series|시리즈)|엑스박스\s*시리즈/i, kind: "console", category: "accessory" },
   { re: /게임\s*패드|컨트롤러|조이\s*패드|gamepad|controller|dualsense|듀얼\s*센스/i, kind: "gamepad", category: "accessory" },
   { re: /맥\s*미니|맥\s*스튜디오|mac\s*mini|mac\s*studio|미니\s*pc|mini\s*pc|nuc\b/i, kind: "mini-pc", category: "accessory" },
   { re: /본체|데스크탑\s*pc|게이밍\s*pc|pc\s*케이스|미들\s*타워|tower|pc\s*case|desktop\s*pc/i, kind: "pc-tower", category: "accessory" },
@@ -170,7 +172,7 @@ export function guessProduct(title: string): { kind: ProductKind; category: Cate
 /** 책상 위에 납작하게 놓이는 종류 (3D에서 위에서 찍은 사진을 눕혀서 표시) */
 export const FLAT_KINDS = new Set<ProductKind>([
   "keyboard", "keyboard-full", "mouse", "mouse-vertical", "trackpad", "mouse-pad", "desk-mat", "wrist-rest",
-  "notebook-pad", "macro-pad", "usbc-hub", "wireless-charger", "power-strip",
+  "notebook-pad", "macro-pad", "usbc-hub", "wireless-charger", "power-strip", "handheld",
 ]);
 
 /**
@@ -236,6 +238,8 @@ export const MODEL_CHOICES: { kind: ProductKind; label: string }[] = [
   { kind: "mini-pc", label: "미니 PC" },
   { kind: "webcam", label: "웹캠" },
   { kind: "gamepad", label: "게임패드" },
+  { kind: "handheld", label: "휴대용 게임기" },
+  { kind: "console", label: "게임 콘솔" },
   { kind: "numpad", label: "숫자 키패드" },
   { kind: "drawing-tablet", label: "드로잉 태블릿" },
   { kind: "audio-interface", label: "오디오 인터페이스" },

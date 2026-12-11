@@ -15,15 +15,15 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: "#141417" },
-        headerTintColor: "#fafafa",
+        headerStyle: { backgroundColor: "#ffffff" },
+        headerTintColor: "#1d2024",
         headerShadowVisible: false,
         headerTitleAlign: "center",
         headerLeft: () => <AuthButton />, // 왼쪽 위: 로그인/회원가입 · 로그아웃
-        sceneStyle: { backgroundColor: "#141417" },
-        tabBarStyle: { backgroundColor: "#141417", borderTopColor: "#2a2a2f" },
-        tabBarActiveTintColor: "#818cf8",
-        tabBarInactiveTintColor: "#71717a",
+        sceneStyle: { backgroundColor: "#f5f6f8" },
+        tabBarStyle: { backgroundColor: "#ffffff", borderTopColor: "#e6e8eb" },
+        tabBarActiveTintColor: "#2b9fe6",
+        tabBarInactiveTintColor: "#8a9099",
       }}
     >
       <Tabs.Screen

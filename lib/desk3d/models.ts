@@ -266,7 +266,8 @@ function mouseShape(w: number, d: number, tall: number, body: THREE.Material, ac
     const y = pos.getY(i);
     const z = pos.getZ(i);
     const taper = 1 - 0.08 * z; // 앞쪽이 살짝 좁음
-    pos.setXYZ(i, x * (w / 2) * taper, y * tall * hump(z), z * (d / 2));
+    // y**0.7: 옆면은 세우고 윗면은 완만하게 (반구보다 실제 마우스처럼 납작한 등)
+    pos.setXYZ(i, x * (w / 2) * taper, y ** 0.7 * tall * hump(z), z * (d / 2));
   }
   geo.computeVertexNormals();
   const shell = shadow(new THREE.Mesh(geo, body));
@@ -274,14 +275,17 @@ function mouseShape(w: number, d: number, tall: number, body: THREE.Material, ac
   const zn = 0.3;
   const topY = tall * hump(zn) * Math.sqrt(1 - zn * zn);
   const r = Math.min(0.85, w * 0.1);
-  const wheel = cyl(r, r, Math.min(0.7, w * 0.085), accent, 0, topY - r * 0.6, zn * (d / 2), 24);
+  const wheel = cyl(r, r, Math.min(0.7, w * 0.085), accent, 0, topY - r * 0.45, zn * (d / 2), 24);
+  // 바닥 테두리: 바닥면 밑판이 살짝 보이게
+  const skirt = cyl(1, 1, 0.35, accent, 0, 0.175, 0, 48);
+  skirt.scale.set((w / 2) * 0.96, 1, (d / 2) * 0.96);
   wheel.rotation.z = Math.PI / 2;
   // 좌우 버튼 경계: 휠 앞뒤로 가는 홈
   const groove = box(0.06, 0.08, d * 0.2, accent, 0, tall * hump(0.66) * Math.sqrt(1 - 0.66 * 0.66) - 0.03, 0.66 * (d / 2));
   groove.rotation.x = 0.45;
   // 위에서는 +z(앞)에 휠을 만들었으므로, 휠·버튼이 모니터 쪽(-z)·손바닥이 사용자 쪽을 향하도록 돌림
   const g = new THREE.Group();
-  g.add(shell, wheel, groove);
+  g.add(shell, wheel, groove, skirt);
   g.rotation.y = Math.PI;
   return [g];
 }
@@ -353,8 +357,8 @@ const isPortrait = (pose: MonitorPose, ultra: boolean) => !!pose.pivot && !ultra
 /** 화면 가운데 높이: 세로로 돌리면 아래 끝이 원래 높이에 오도록 올림 */
 const monitorCenterY = (w: number, ph: number, standH: number, pose: MonitorPose, ultra: boolean) => standH + (pose.raise ?? 0) + (isPortrait(pose, ultra) ? w : ph) / 2;
 
-/** 모니터 화면(패널) 앞뒤 위치. 암에 달면 2D 그림처럼 클램프보다 앞으로 나옴 */
-const monitorPanelZ = (d: number, arm: boolean) => (arm ? -d / 2 + d * 0.62 : -d / 2 + 4.3);
+/** 모니터 화면(패널) 앞뒤 위치. 받침대면 받침 한가운데 목 바로 앞, 암에 달면 2D 그림처럼 클램프보다 앞으로 나옴 */
+const monitorPanelZ = (d: number, arm: boolean) => (arm ? -d / 2 + d * 0.62 : 2.8);
 
 /**
  * 모니터 암 (실제 가스 스프링 암 모양): 책상 클램프 → 짧은 기둥 → 어깨 관절 → 아래팔 → 팔꿈치 관절
@@ -419,11 +423,15 @@ function monitor(ctx: ModelCtx, w: number, d: number, p: Pal, ultra: boolean, ar
     // 2D 그림과 같은 자리: 뒤쪽 왼편 클램프 → 팔꿈치 → 화면 뒤 가운데 VESA (화면은 클램프보다 앞으로 나옴)
     out.push(...armParts(ctx, ARM[arm.color], v(-w * 0.3, 0, -d / 2 + 3.5), v(-w * 0.16, standH + ph * 0.28, -d / 2 + d * 0.3), v(0, cy, panelZ - 6), panelZ - 3));
   } else {
-    // 받침대: 화면 아래 앞쪽으로 넓게, 목은 화면 뒤
+    // 받침대: 얇고 둥근 받침 한가운데에서 목이 올라가 화면 뒤를 받침
     const bw = Math.min(26, w * 0.42);
     const bd = Math.max(6, d - 3);
-    out.push(box(bw, 1, bd, metal, 0, 0.5, -d / 2 + 3 + bd / 2));
-    out.push(box(5.5, cy, 2.4, metal, 0, cy / 2, panelZ - 2.2));
+    const base = softBox(bw, 1, bd, Math.min(3, bd * 0.3), metal);
+    base.position.y = 0.5;
+    out.push(base);
+    const neck = softBox(5.5, cy, 2.4, 0.8, metal);
+    neck.position.y = cy / 2;
+    out.push(neck);
   }
   const l = pointLight(ctx, SCREEN_GLOW, 70, v(0, cy, panelZ + 20), 220);
   if (l) out.push(l);
@@ -517,24 +525,94 @@ const BUILD: Partial<Record<ProductKind, Build>> = {
     return [body, lens, clip];
   },
   gamepad: (ctx, w, d, p) => {
+    // 2D 그림과 같은 윤곽(155×105)을 둥글게 돌출한 몸통 + 손잡이 아래 볼록함 + 스틱·십자키·버튼
+    const at = (ax: number, ay: number) => [((ax - 77.5) / 155) * w, ((ay - 52.5) / 105) * d] as const; // 그림 좌표 → (x, z)
+    const s = new THREE.Shape();
+    const mv = (ax: number, ay: number) => { const [x, z] = at(ax, ay); s.moveTo(x, -z); };
+    const q = (cx: number, cy: number, ax: number, ay: number) => { const [x1, z1] = at(cx, cy); const [x2, z2] = at(ax, ay); s.quadraticCurveTo(x1, -z1, x2, -z2); };
+    const ln = (ax: number, ay: number) => { const [x, z] = at(ax, ay); s.lineTo(x, -z); };
+    mv(30, 18); q(77, 6, 125, 18); q(150, 26, 152, 66); q(154, 98, 132, 100); q(116, 101, 106, 80); ln(49, 80); q(39, 101, 23, 100); q(1, 98, 3, 66); q(5, 26, 30, 18);
+    const T = 2.2;
+    const geo = new THREE.ExtrudeGeometry(s, { depth: T, bevelEnabled: true, bevelThickness: 0.9, bevelSize: 0.9, bevelSegments: 5, curveSegments: 24 });
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(0, 0.9, 0);
     const m = ctx.mat(p.body, { rough: 0.45 });
-    const dome = (sx: number, sz: number, sy: number, x: number, z: number) => {
-      const s = shadow(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), m));
-      s.scale.set(sx, sy, sz);
-      s.position.set(x, 0, z);
-      return s;
+    const body = shadow(new THREE.Mesh(geo, m));
+    const top = T + 1.8;
+    const dark = ctx.mat("#1c1d20", { rough: 0.7 });
+    const grip = (ax: number) => {
+      const [x, z] = at(ax, 86);
+      const g = shadow(new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), m));
+      g.scale.set(w * 0.13, 1.6, d * 0.2);
+      g.position.set(x, 1.6, z);
+      return g;
     };
-    const stick = (x: number, z: number) => cyl(0.9, 1, 1.4, ctx.mat("#232428", { rough: 0.7 }), x, 3.2, z, 20);
+    const stick = (ax: number, ay: number) => {
+      const [x, z] = at(ax, ay);
+      return [cyl(1.15, 1.15, 0.3, dark, x, top + 0.1, z, 24), cyl(0.35, 0.35, 0.9, dark, x, top + 0.6, z, 12), cyl(1, 0.95, 0.45, dark, x, top + 1.15, z, 24)];
+    };
+    const [dx, dz] = at(53, 69);
+    const face = ctx.mat(p === PAL.black ? "#4a4b51" : "#c9cace", { rough: 0.4 });
+    const btns = [[118, 32], [107, 44], [129, 44], [118, 56]].map(([ax, ay]) => { const [x, z] = at(ax, ay); return cyl(0.6, 0.6, 0.5, face, x, top + 0.2, z, 16); });
     return [
-      dome(w * 0.36, d * 0.36, 3.6, 0, -d * 0.08), // 몸통
-      dome(w * 0.16, d * 0.3, 3.2, -w * 0.3, d * 0.16), // 왼쪽 손잡이
-      dome(w * 0.16, d * 0.3, 3.2, w * 0.3, d * 0.16), // 오른쪽 손잡이
-      stick(-w * 0.2, -d * 0.12),
-      stick(w * 0.08, d * 0.12),
-      ...[["#facc15", 0, -0.13], ["#3b82f6", -0.06, -0.06], ["#ef4444", 0.06, -0.06], ["#22c55e", 0, 0.01]].map(([c, ox, oz]) =>
-        cyl(0.45, 0.45, 0.4, ctx.mat(c as string, { rough: 0.4 }), w * (0.24 + (ox as number)), 3.35, d * (oz as number), 12),
-      ),
+      body, grip(26), grip(129),
+      ...stick(45, 44), ...stick(98, 66),
+      box(0.9, 0.5, 2.6, face, dx, top + 0.2, dz), box(2.6, 0.5, 0.9, face, dx, top + 0.2, dz),
+      ...btns,
+      box(w * 0.16, 0.6, d * 0.1, dark, 0, top, -d * 0.36 + 0.4), // 가운데 홈(터치패드·버튼 자리)
     ];
+  },
+  handheld: (ctx, w, d, p) => {
+    // 눕혀 둔 휴대용 게임기: 얇은 가운데 판 + 두툼하고 둥근 양쪽 손잡이, 유리 화면, 스틱·십자키·버튼·어깨 버튼
+    const T = 1.5;
+    const m = ctx.mat(p.body, { rough: 0.5 });
+    const dark = ctx.mat("#1c1d20", { rough: 0.7 });
+    const face = ctx.mat(p === PAL.black ? "#4a4b51" : "#c9cace", { rough: 0.4 });
+    const gw = w * 0.24;
+    const mid = softBox(w - gw, T, d * 0.94, 0.6, m);
+    mid.position.y = T / 2;
+    const out: THREE.Object3D[] = [mid];
+    for (const sx of [-1, 1]) {
+      const grip = softBox(gw, T + 0.9, d, Math.min(d * 0.45, gw * 0.48), m);
+      grip.position.set(sx * (w / 2 - gw / 2), (T + 0.9) / 2, 0);
+      out.push(grip, box(gw * 0.7, 0.9, 0.8, face, sx * (w / 2 - gw / 2), T + 0.45, -d / 2 + 0.3)); // 어깨 버튼
+    }
+    const sw = w - gw * 2 - 1.2;
+    out.push(box(sw + 0.8, 0.12, d * 0.86, ctx.mat("#0d0e10", { rough: 0.15, metal: 0.2 }), 0, T + 0.06, 0)); // 화면 유리(베젤)
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(sw, d * 0.76), ctx.screen);
+    screen.rotation.x = -Math.PI / 2;
+    screen.position.y = T + 0.13;
+    out.push(screen);
+    const gt = T + 0.9;
+    const cx = w / 2 - gw / 2;
+    const stick = (x: number, z: number) => [cyl(1, 1, 0.25, dark, x, gt + 0.1, z, 24), cyl(0.85, 0.8, 0.5, dark, x, gt + 0.5, z, 24)];
+    out.push(...stick(-cx, -d * 0.2), ...stick(cx, d * 0.18));
+    out.push(box(0.6, 0.35, 1.9, face, -cx, gt + 0.15, d * 0.2), box(1.9, 0.35, 0.6, face, -cx, gt + 0.15, d * 0.2)); // 십자키
+    for (const [ox, oz] of [[0, -0.75], [-0.75, 0], [0.75, 0], [0, 0.75]]) out.push(cyl(0.4, 0.4, 0.4, face, cx + ox, gt + 0.15, -d * 0.2 + oz, 14));
+    return out;
+  },
+  console: (ctx, w, d, p, item) => {
+    const H = item.tall ?? 30;
+    const shell = ctx.mat(p.body, { rough: 0.45 });
+    const core = ctx.mat("#17181b", { rough: 0.55 });
+    if (Math.abs(w - d) < 2) {
+      // 정사각 기둥형(Xbox 시리즈 X): 검은 몸통 + 윗면 둥근 통풍구
+      const body = softBox(w, H, d, 1, core);
+      body.position.y = H / 2;
+      const vent = cyl(w * 0.4, w * 0.4, 0.3, ctx.mat("#0b0b0d", { rough: 0.9 }), 0, H + 0.05, 0, 48);
+      const accent = cyl(w * 0.36, w * 0.36, 0.32, ctx.mat("#1f6f3a", { rough: 0.6, emissive: "#22c55e", emissiveIntensity: 0.15 }), 0, H + 0.02, 0, 48);
+      return [body, accent, vent];
+    }
+    // 세워 둔 슬림형(PS5): 검은 가운데 몸통을 흰 양쪽 덮개가 감싸고, 덮개는 위로 살짝 더 솟음
+    const body = softBox(w * 0.55, H * 0.96, d * 0.92, 0.8, core);
+    body.position.y = H * 0.48 + 0.6;
+    const out: THREE.Object3D[] = [body, box(w * 0.7, 0.6, d * 0.5, core, 0, 0.3, 0)];
+    for (const sx of [-1, 1]) {
+      const panel = softBox(w * 0.2, H, d, Math.min(2.5, w * 0.09), shell);
+      panel.position.set(sx * (w / 2 - w * 0.1), H / 2 + 0.6, 0);
+      out.push(panel);
+    }
+    return out;
   },
   "drawing-tablet": (ctx, w, d) => {
     const area = box(w * 0.74, 0.05, d * 0.8, ctx.mat("#2a2a30", { rough: 0.85 }), w * 0.08, 0.9, 0);

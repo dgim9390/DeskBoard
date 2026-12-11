@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { CATALOG, CATEGORY_COLOR, CATEGORY_LABEL, PICKER_GROUPS, type PickerGroup } from "@/data/catalog";
+import { CATALOG, CATEGORY_LABEL, PICKER_GROUPS, type PickerGroup } from "@/data/catalog";
 import { useDeskStore, type CustomProduct } from "@/store/useDeskStore";
 import { ProductImage } from "./ProductImage";
 
@@ -50,8 +50,8 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
         accessibilityLabel="장비 추가 펼치기"
         className="flex-1 items-center rounded-xl border border-zinc-800 bg-zinc-900 pt-3 active:bg-zinc-800"
       >
-        <Ionicons name="chevron-back" size={16} color="#a1a1aa" />
-        <Ionicons name="add-circle-outline" size={20} color="#a5b4fc" style={{ marginTop: 10 }} />
+        <Ionicons name="chevron-back" size={16} color="#6b7280" />
+        <Ionicons name="add-circle-outline" size={20} color="#0c7fc2" style={{ marginTop: 10 }} />
         {"장비추가".split("").map((ch, i) => (
           <Text key={i} className="text-xs font-semibold leading-4 text-zinc-400" style={i === 0 ? { marginTop: 6 } : undefined}>
             {ch}
@@ -74,7 +74,7 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
             accessibilityLabel="링크로 제품 추가"
             className="mr-1 flex-row items-center rounded-lg border border-indigo-400/50 px-2 py-1 active:bg-indigo-500/15"
           >
-            <Ionicons name="link" size={13} color="#a5b4fc" />
+            <Ionicons name="link" size={13} color="#0c7fc2" />
             <Text className="ml-1 text-xs font-semibold text-indigo-200">링크</Text>
           </Pressable>
           <Pressable
@@ -84,7 +84,7 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
             accessibilityLabel="3D 모델 파일로 제품 추가"
             className="mr-1 flex-row items-center rounded-lg border border-indigo-400/50 px-2 py-1 active:bg-indigo-500/15"
           >
-            <Ionicons name="cube-outline" size={13} color="#a5b4fc" />
+            <Ionicons name="cube-outline" size={13} color="#0c7fc2" />
             <Text className="ml-1 text-xs font-semibold text-indigo-200">3D 파일</Text>
           </Pressable>
         </>
@@ -97,7 +97,7 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
           accessibilityLabel={collapsed ? "장비 추가 펼치기" : "장비 추가 접기"}
           className="flex-row items-center rounded-lg px-2 py-1 active:bg-zinc-800"
         >
-          <Ionicons name={column ? "chevron-forward" : collapsed ? "chevron-up" : "chevron-down"} size={14} color="#a1a1aa" />
+          <Ionicons name={column ? "chevron-forward" : collapsed ? "chevron-up" : "chevron-down"} size={14} color="#6b7280" />
         </Pressable>
       )}
     </View>
@@ -128,13 +128,13 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
         <>
           {customProducts.map((p) => (
             <Pressable key={p.id} onPress={() => onPickCustom(p)} accessibilityLabel={`${p.name} 추가`} className={card} style={cardStyle}>
-              <View className="h-16 w-full items-center justify-center rounded-lg bg-[#b98e63]">
+              <View className="h-16 w-full items-center justify-center rounded-lg bg-[#eef0f3]">
                 <ProductImage kind={p.kind} imageUrl={p.imageUrl} label={p.name} color={p.color} width={88} height={52} dims={{ w: p.width, h: p.height }} />
               </View>
               <Text className="mt-1.5 self-start text-xs font-semibold text-zinc-100" numberOfLines={1}>
                 {p.name}
               </Text>
-              <Text className="self-start text-[10px] font-bold text-indigo-300" numberOfLines={1}>
+              <Text className="self-start text-[10px] text-zinc-500" numberOfLines={1}>
                 {p.width}×{p.height}cm{p.site ? ` · ${p.site}` : ""}
               </Text>
               <Pressable
@@ -142,9 +142,9 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
                 hitSlop={8}
                 accessibilityRole="button"
                 accessibilityLabel={`${p.name} 내 제품에서 삭제`}
-                className="absolute right-1 top-1 h-5 w-5 items-center justify-center rounded-full bg-black/60"
+                className="absolute right-1 top-1 h-5 w-5 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900"
               >
-                <Ionicons name="close" size={12} color="#e4e4e7" />
+                <Ionicons name="close" size={12} color="#33373d" />
               </Pressable>
             </Pressable>
           ))}
@@ -153,15 +153,14 @@ export function ItemPicker({ onPick, onPickCustom, onAddLink, onAddModel, onRemo
 
       {visible.map((entry) => (
         <Pressable key={entry.key} onPress={() => onPick(entry)} className={card} style={cardStyle}>
-          <View className="h-16 w-full items-center justify-center rounded-lg bg-[#b98e63]">
+          <View className="h-16 w-full items-center justify-center rounded-lg bg-[#eef0f3]">
             <ProductImage kind={entry.kind!} width={88} height={52} color={entry.color} dims={{ w: entry.width, h: entry.height }} />
           </View>
           <Text className="mt-1.5 self-start text-xs font-semibold text-zinc-100" numberOfLines={1}>
             {entry.name}
           </Text>
           <Text
-            className="self-start text-[10px] font-bold"
-            style={{ color: CATEGORY_COLOR[entry.category] }}
+            className="self-start text-[10px] text-zinc-500"
             numberOfLines={1}
             accessibilityLabel={`${CATEGORY_LABEL[entry.category]} ${entry.width}×${entry.height}cm`}
           >

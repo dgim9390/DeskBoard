@@ -38,7 +38,7 @@ export function SizeFields({ w, h, min, onChange, resetKey, tall }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, resetKey]);
 
-  const input = "h-9 rounded-lg border border-zinc-700 bg-zinc-950 px-2 text-center text-sm text-white";
+  const input = "h-9 rounded-lg border border-zinc-700 bg-zinc-950 px-2 text-center text-sm text-zinc-100";
   // 칸이 세 개면 휴대폰 화면에도 한 줄에 들어가도록 조금 좁게
   const fieldStyle = { width: tall ? 54 : 64 };
 
@@ -81,7 +81,7 @@ export function SizeFields({ w, h, min, onChange, resetKey, tall }: Props) {
             style={fieldStyle}
             value={tt}
             placeholder="높이"
-            placeholderTextColor="#52525b"
+            placeholderTextColor="#b4b9bf"
             onChangeText={(t) => {
               setTt(t);
               if (!t.trim()) return tall.onChange(undefined); // 비우면 자동

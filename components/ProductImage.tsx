@@ -805,6 +805,46 @@ const gamepadArt = (p: Pal): Art => ({
   ),
 });
 
+// 휴대용 게임기(스팀덱·스위치 등): 가운데 화면, 양옆 스틱·버튼
+const handheldArt = (p: Pal): Art => ({
+  w: 300,
+  h: 117,
+  node: (
+    <>
+      <Defs>{L(p, "hhBody", [[0, p.body0], [1, p.body1]])}</Defs>
+      <Shadow w={300} h={117} r={40} />
+      <Rect x={0} y={0} width={300} height={117} rx={40} fill={U(p, "hhBody")} stroke={p.edge} strokeWidth={1.4} />
+      <Rect x={74} y={10} width={152} height={97} rx={6} fill="#0d0e10" stroke={p.edge} strokeWidth={1} />
+      <Rect x={84} y={18} width={132} height={81} rx={3} fill="#17181c" />
+      <Circle cx={38} cy={36} r={13} fill={p.detail} />
+      <Rect x={34} y={66} width={8} height={26} rx={2} fill={p.detail} />
+      <Rect x={25} y={75} width={26} height={8} rx={2} fill={p.detail} />
+      <Circle cx={262} cy={82} r={13} fill={p.detail} />
+      {[[262, 22], [250, 34], [274, 34], [262, 46]].map(([cx, cy]) => (
+        <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={5} fill={p.detail} />
+      ))}
+    </>
+  ),
+});
+
+// 세워 둔 게임 콘솔을 위에서 본 모습: 양쪽 덮개 사이 검은 몸통, 가운데 통풍구
+const consoleArt = (p: Pal): Art => ({
+  w: 150,
+  h: 260,
+  node: (
+    <>
+      <Defs>{L(p, "csBody", [[0, p.body0], [1, p.body1]])}</Defs>
+      <Shadow w={150} h={260} r={18} />
+      <Rect x={0} y={0} width={150} height={260} rx={18} fill={U(p, "csBody")} stroke={p.edge} strokeWidth={1.4} />
+      <Rect x={40} y={8} width={70} height={244} rx={8} fill="#17181b" />
+      <Circle cx={75} cy={130} r={26} fill="#0b0b0d" />
+      {[-12, 0, 12].map((o) => (
+        <Rect key={o} x={60} y={128 + o} width={30} height={3} rx={1.5} fill="#2a2b30" />
+      ))}
+    </>
+  ),
+});
+
 const numpadArt = (p: Pal): Art => ({
   w: 90,
   h: 130,
@@ -1456,6 +1496,8 @@ const ART: Record<Exclude<ProductKind, "monitor" | "ultrawide" | "photo" | "gene
   "mini-pc": miniPcArt,
   webcam: webcamArt,
   gamepad: gamepadArt,
+  handheld: handheldArt,
+  console: consoleArt,
   numpad: numpadArt,
   "drawing-tablet": drawingTabletArt,
   "audio-interface": audioInterfaceArt,

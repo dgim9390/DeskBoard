@@ -23,7 +23,7 @@ function Chip({ icon, label, onPress, disabled }: { icon: React.ComponentProps<t
       accessibilityState={{ disabled }}
       className={`mr-2 flex-row items-center rounded-lg border border-zinc-700 px-2.5 py-1.5 ${disabled ? "opacity-35" : "active:bg-zinc-800"}`}
     >
-      <Ionicons name={icon} size={14} color="#d4d4d8" />
+      <Ionicons name={icon} size={14} color="#4b5058" />
       <Text className="ml-1 text-xs text-zinc-300">{label}</Text>
     </Pressable>
   );
@@ -56,7 +56,7 @@ function Stepper({ label, value, min, max, unit = "°", onChange }: { label: str
       accessibilityLabel={`${label} ${icon === "add" ? "늘리기" : "줄이기"}`}
       className={`h-7 w-7 items-center justify-center rounded-md ${disabled ? "opacity-35" : "active:bg-zinc-800"}`}
     >
-      <Ionicons name={icon} size={14} color="#d4d4d8" />
+      <Ionicons name={icon} size={14} color="#4b5058" />
     </Pressable>
   );
   return (
@@ -182,7 +182,7 @@ export function SelectedBar({ item, onDelete, onDuplicate, onSelect }: Props) {
               className="ml-1 h-8 w-8 items-center justify-center rounded-full"
               style={{
                 borderWidth: 2,
-                borderColor: color === c.value ? "#818cf8" : "transparent",
+                borderColor: color === c.value ? "#2b9fe6" : "transparent",
               }}
             >
               <View
@@ -190,7 +190,7 @@ export function SelectedBar({ item, onDelete, onDuplicate, onSelect }: Props) {
                 style={{
                   backgroundColor: c.fill,
                   borderWidth: 1,
-                  borderColor: "#52525b",
+                  borderColor: "#b4b9bf",
                 }}
               />
             </Pressable>
@@ -202,7 +202,7 @@ export function SelectedBar({ item, onDelete, onDuplicate, onSelect }: Props) {
           moreOpen ? "접기" : "더보기",
           () => setMoreOpen((v) => !v),
           `border border-zinc-700 ${moreOpen ? "bg-zinc-800" : "active:bg-zinc-800"}`,
-          "#d4d4d8",
+          "#4b5058",
         )}
       </View>
 
