@@ -1205,6 +1205,15 @@ export function buildItem(ctx: ModelCtx, item: DeskItem, opts: { hangTop?: numbe
   else if (opts.hangTop !== undefined && kind === "headphones") parts = hangingHeadphones(ctx, w, p, opts.hangTop);
   else if (kind === "monitor" || kind === "ultrawide") parts = monitor(ctx, w, d, p, kind === "ultrawide", item.mount?.kind === "monitor-arm" ? item.mount : undefined, item);
   else if (kind === "photo") parts = photoModel(ctx, item, w, d, opts.hangTop);
+  else if (kind === "speaker" && item.mount?.kind === "speaker-stand") {
+    // 받침대 위에 스피커 (결합한 받침대는 기본 높이)
+    const m = item.mount;
+    const speaker = new THREE.Group();
+    for (const o of BUILD.speaker!(ctx, m.hostWidth, m.hostHeight, p, item)) speaker.add(o);
+    speaker.position.y = STAND_TOP;
+    speaker.rotation.x = -0.06; // 받침대 윗판처럼 살짝 뒤로
+    parts = [...BUILD["speaker-stand"]!(ctx, m.width, m.height, PAL[m.color], { ...item, tall: undefined }), speaker];
+  }
   else if (BUILD[kind]) parts = BUILD[kind]!(ctx, w, d, p, item);
   else parts = genericModel(ctx, item, w, d, p);
   for (const o of parts) g.add(o);

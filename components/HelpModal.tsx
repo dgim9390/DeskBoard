@@ -36,7 +36,7 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
   {
     icon: "desktop-outline",
     title: "모니터",
-    lines: ["모니터를 선택하고 ⋯를 누르면 세로로 돌리기(피벗), 틸트, 스위블, 높이를 조절할 수 있어요. 숫자를 직접 입력해도 돼요.", "모니터 암을 모니터 위에 놓으면 결합돼요."],
+    lines: ["모니터를 선택하고 ⋯를 누르면 세로로 돌리기(피벗), 틸트, 스위블, 높이를 조절할 수 있어요. 숫자를 직접 입력해도 돼요.", "모니터 암을 모니터 위에, 스피커를 스피커 받침대 위에 놓으면 결합돼요."],
   },
   {
     icon: "options-outline",

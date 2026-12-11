@@ -235,6 +235,8 @@ export const MOUNT_RULES: MountRule[] = [
   { accessory: "laptop-stand", isHost: isLaptop, size: (h) => ({ width: h.width, height: h.height + 3 }), pinBack: false },
   // 노트북을 덮어 세로로 꽂음: 위에서 보면 거치대 폭 × 노트북 가로 길이
   { accessory: "laptop-vertical-stand", isHost: isLaptop, size: (h, a) => ({ width: a.width, height: Math.max(h.width, a.height) }), pinBack: false },
+  // 스피커를 받침대 위에 올림: 위에서 보면 둘 중 큰 쪽
+  { accessory: "speaker-stand", isHost: (i) => i.kind === "speaker", size: (h, a) => ({ width: Math.max(h.width, a.width), height: Math.max(h.height, a.height) }), pinBack: false },
 ];
 
 const MOUNT_KINDS = MOUNT_RULES.map((r) => r.accessory);

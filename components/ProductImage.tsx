@@ -1526,6 +1526,22 @@ function buildArt(kind: ProductKind, p: Pal, mount?: MountInfo, dims?: { w: numb
     const narrow = monitorArt(p, pw, d, false, arm);
     return { w, h: d, node: <G transform={`translate(${(w - pw) / 2} 0)`}>{narrow.node}</G> };
   }
+  if (mount?.kind === "speaker-stand") {
+    // 받침대 위 스피커: 받침대 테두리가 살짝 보이게 스피커를 안쪽에
+    const stand = speakerStandArt(PAL[mount.color]);
+    const sp = ART[kind](p);
+    const k = 0.86;
+    return {
+      w: stand.w,
+      h: stand.h,
+      node: (
+        <>
+          {stand.node}
+          <G transform={`translate(${(stand.w - sp.w * k) / 2} ${(stand.h - sp.h * k) / 2}) scale(${k})`}>{sp.node}</G>
+        </>
+      ),
+    };
+  }
   if (mount?.kind === "laptop-vertical-stand") return laptopInVerticalStand(p, PAL[mount.color], (dims?.h ?? 31) * 10);
   const art = ART[kind](p);
   return mount?.kind === "laptop-stand" ? onStand(art, PAL[mount.color]) : art;
