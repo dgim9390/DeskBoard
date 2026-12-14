@@ -408,6 +408,7 @@ export function createDesk3D(
         void loadGlb(url).then((m) => {
           if (m && !disposed && itemsKey === key) {
             onReady(m);
+            selection?.update(); // 선택 테두리를 새 모양 크기에 맞춤
             dirty = true;
           }
         });
@@ -526,8 +527,11 @@ export function createDesk3D(
   };
   const pickId = (e: PointerEvent) => {
     aim(e);
-    const hit = ray.intersectObjects(itemsGroup.children, true).find((h) => h.object.userData.itemId);
-    return hit ? (hit.object.userData.itemId as string) : null;
+    // 나중에 불러온 모델(.glb)의 조각에는 itemId가 없으므로 부모까지 거슬러 찾음
+    for (const h of ray.intersectObjects(itemsGroup.children, true)) {
+      for (let o: THREE.Object3D | null = h.object; o; o = o.parent) if (o.userData.itemId) return o.userData.itemId as string;
+    }
+    return null;
   };
   const draggable = (id: string | null) => {
     const item = id ? currentItems.find((i) => i.id === id) : undefined;

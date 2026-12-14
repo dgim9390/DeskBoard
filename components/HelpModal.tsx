@@ -54,6 +54,17 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
     lines: ["⌘Z 실행 취소 · ⌘⇧Z 다시 실행", "⌘D 복제 · ⌫ 삭제 · esc 선택 해제", "방향키 1cm 이동 (⇧ 함께 5cm)", "⌘S 셋업 저장"],
   },
   {
+    icon: "ribbon-outline",
+    title: "3D 모델 출처",
+    // CC-BY는 만든 사람·원본·라이선스·수정 여부를 꼭 적어야 함
+    lines: [
+      "마우스: \"PC Mouse type-R\" by rubykamen (sketchfab.com/rubykamen), CC BY 4.0 (creativecommons.org/licenses/by/4.0), 색·무늬 수정",
+      "게임패드: \"Xbox Inalambric Controller (Black)\" by Chistodrako._. (sketchfab.com/3d-models/29cc9624894a4f2cae7d2a675044db45), CC BY 4.0, 색·각도 수정, 로고 제거",
+      "헤드폰: \"Headphones Skullcandy Crusher Wireless\" by Ankledot (sketchfab.com/Ankledot), CC BY 4.0, 색 수정, 로고 제거",
+      "화분: \"Potted Plant 02\" by Poly Haven (polyhaven.com), CC0",
+    ],
+  },
+  {
     icon: "save-outline",
     title: "저장",
     lines: ["지금 배치는 기기에 자동으로 남아요.", "'저장'으로 이름을 붙여 보관하고, 로그인하면 다른 기기에서도 불러올 수 있어요. '내 셋업' 탭에서 추천 셋업으로 시작할 수도 있어요.", "왼쪽 위 그림 버튼으로 화면을 이미지로 저장해요."],

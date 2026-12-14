@@ -349,6 +349,7 @@ const SCREEN_GLOW = "#8fb6ff";
 const STAND_TOP = 12;
 /** 데스크 선반 윗판 높이(cm) */
 const SHELF_TOP = 28;
+const HEADPHONES_URL = "/_expo/models/headphones.glb";
 
 type MonitorPose = Pick<DeskItem, "pivot" | "tilt" | "swivel" | "raise">;
 const D2R = Math.PI / 180;
@@ -524,7 +525,7 @@ const BUILD: Partial<Record<ProductKind, Build>> = {
     const clip = box(w * 0.3, 0.6, 4, ctx.mat(p.trim), 0, 0.1, -1.6);
     return [body, lens, clip];
   },
-  gamepad: (ctx, w, d, p) => {
+  gamepad: (ctx, w, d, p, item) => {
     // 2D 그림과 같은 윤곽(155×105)을 둥글게 돌출한 몸통 + 손잡이 아래 볼록함 + 스틱·십자키·버튼
     const at = (ax: number, ay: number) => [((ax - 77.5) / 155) * w, ((ay - 52.5) / 105) * d] as const; // 그림 좌표 → (x, z)
     const s = new THREE.Shape();
@@ -554,13 +555,16 @@ const BUILD: Partial<Record<ProductKind, Build>> = {
     const [dx, dz] = at(53, 69);
     const face = ctx.mat(p === PAL.black ? "#4a4b51" : "#c9cace", { rough: 0.4 });
     const btns = [[118, 32], [107, 44], [129, 44], [118, 56]].map(([ax, ay]) => { const [x, z] = at(ax, ay); return cyl(0.6, 0.6, 0.5, face, x, top + 0.2, z, 16); });
-    return [
+    const simple = [
       body, grip(26), grip(129),
       ...stick(45, 44), ...stick(98, 66),
       box(0.9, 0.5, 2.6, face, dx, top + 0.2, dz), box(2.6, 0.5, 0.9, face, dx, top + 0.2, dz),
       ...btns,
       box(w * 0.16, 0.6, d * 0.1, dark, 0, top, -d * 0.36 + 0.4), // 가운데 홈(터치패드·버튼 자리)
     ];
+    // 플레이스테이션 패드는 생김새가 달라 단순한 모형으로
+    if (/듀얼|dual|ps\s?[345]|플레이|playstation/i.test(item.name)) return simple;
+    return [realModel(ctx, "/_expo/models/gamepad.glb", Math.min(w, d / 0.691), p, simple)]; // 모델 크기 1×0.691
   },
   handheld: (ctx, w, d, p) => {
     // 눕혀 둔 휴대용 게임기: 얇은 가운데 판 + 두툼하고 둥근 양쪽 손잡이, 유리 화면, 스틱·십자키·버튼·어깨 버튼
@@ -760,7 +764,12 @@ const BUILD: Partial<Record<ProductKind, Build>> = {
     head.traverse((o) => shadow(o));
     return [cyl(Math.min(w, d) * 0.4, Math.min(w, d) * 0.44, 2, m), rod(v(0, 2, 0), v(0, H - R, 0), 1, m), head];
   },
-  mouse: (ctx, w, d, p) => mouseShape(w, d, 3.8, ctx.mat(p.body, { rough: 0.4 }), ctx.mat(p === PAL.black ? "#3a3a40" : "#b8b9be", { rough: 0.5, metal: 0.4 })),
+  mouse: (ctx, w, d, p, item) => {
+    const simple = mouseShape(w, d, 3.8, ctx.mat(p.body, { rough: 0.4 }), ctx.mat(p === PAL.black ? "#3a3a40" : "#b8b9be", { rough: 0.5, metal: 0.4 }));
+    // 매직 마우스·MX 마스터형은 생김새가 많이 달라 단순한 모형으로
+    if (/매직|magic|\bmx\b|마스터/i.test(item.name)) return simple;
+    return [realModel(ctx, "/_expo/models/mouse.glb", Math.min(w / 6.18, d / 11.64), p, simple)]; // 모델 크기 6.18×11.64
+  },
   "mouse-vertical": (ctx, w, d, p) => {
     const dome = shadow(new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), ctx.mat(p.body, { rough: 0.35 })));
     dome.scale.set(w / 2, 7, d / 2);
@@ -892,7 +901,15 @@ const BUILD: Partial<Record<ProductKind, Build>> = {
     const band = shadow(new THREE.Mesh(new THREE.TorusGeometry(R, 1.1, 12, 40, Math.PI), m));
     band.rotation.x = -Math.PI / 2;
     band.position.set(0, 1.2, cz);
-    return [band, cyl(4, 4, 3.2, m, -R, 1.6, cz), cyl(4, 4, 3.2, m, R, 1.6, cz)];
+    const simple = [band, cyl(4, 4, 3.2, m, -R, 1.6, cz), cyl(4, 4, 3.2, m, R, 1.6, cz)];
+    // 모델은 세워져 있음(가로 1 × 높이 1.025 × 두께 0.408) → 머리띠가 책상 뒤쪽을 향하게 눕힘
+    const s = Math.min(w, d / 1.025);
+    return [
+      realModel(ctx, HEADPHONES_URL, s, p, simple, (o) => {
+        o.rotation.x = -Math.PI / 2;
+        o.position.set(0, s * 0.204, s * 0.5125);
+      }),
+    ];
   },
   "headphone-stand": (ctx, w, d, p) => {
     const m = ctx.mat(p.body, { rough: 0.4, metal: 0.4 });
@@ -928,7 +945,7 @@ const BUILD: Partial<Record<ProductKind, Build>> = {
       leaf.rotateX(-0.9);
       out.push(leaf);
     }
-    return out;
+    return [realModel(ctx, "/_expo/models/plant.glb", (r * 2) / 0.474, p, out)]; // 모델 화분 지름 0.474 → 자리 크기에 맞춤
   },
   mug: (ctx, w, d, p) => {
     const r = (Math.min(w, d) / 2) * 0.78;
@@ -986,7 +1003,7 @@ export function photoModelKind(item: DeskItem): ProductKind | null {
 
 /** 입력한 높이를 모형이 스스로 쓰는 종류 (따로 늘리지 않음) */
 const TALL_NATIVE = new Set<ProductKind>([
-  "mouse", "mouse-vertical", "speaker-stand", "generic", "pc-tower", "mini-pc", "audio-interface", "key-light", "mood-light",
+  "mouse-vertical", "speaker-stand", "generic", "pc-tower", "mini-pc", "audio-interface", "key-light", "mood-light",
   "candle", "desk-shelf", "pen-cup", "books", "photo-frame", "calendar", "earbuds", "tumbler", "desk-fan",
 ]);
 
@@ -994,7 +1011,7 @@ const TALL_NATIVE = new Set<ProductKind>([
 function modelParts(ctx: ModelCtx, kind: ProductKind, item: DeskItem, w: number, d: number, p: Pal, tone: ItemColor): THREE.Object3D[] {
   const fake: DeskItem = { ...item, kind, color: tone, mount: undefined };
   if (kind === "monitor" || kind === "ultrawide") return monitor(ctx, w, d, p, kind === "ultrawide");
-  if (kind === "mouse" || kind === "mouse-vertical") {
+  if (kind === "mouse-vertical") {
     return mouseShape(w, d, item.tall ?? 4, ctx.mat(p.body, { rough: 0.45 }), ctx.mat(p.trim, { rough: 0.4, metal: 0.5 }));
   }
   const build = BUILD[kind];
@@ -1153,6 +1170,17 @@ function reliefMesh(tex: THREE.Texture, sw: number, sh: number, tall: number, ma
   return mesh;
 }
 
+/** 부모의 위치·크기와 상관없이 잰 맨 윗면 높이 */
+function localTop(o: THREE.Object3D) {
+  const parent = o.parent;
+  o.parent = null;
+  o.updateMatrixWorld(true);
+  const h = new THREE.Box3().setFromObject(o).max.y;
+  o.parent = parent;
+  o.updateMatrixWorld(true);
+  return h;
+}
+
 /** 사용자 제품 사진: 위에서 찍은 사진은 책상에 눕혀 두께를 주고, 정면 사진은 세워서(입간판처럼) 표시 */
 function photoModel(ctx: ModelCtx, item: DeskItem, w: number, d: number, hangTop?: number): THREE.Object3D[] {
   const g = new THREE.Group();
@@ -1175,9 +1203,16 @@ function photoModel(ctx: ModelCtx, item: DeskItem, w: number, d: number, hangTop
       const hanging = hangTop !== undefined && mk === "headphones";
       for (const o of hanging ? hangingHeadphones(ctx, w, p, hangTop) : modelParts(ctx, mk, item, w, d, p, tone)) holder.add(o);
       // 높이를 입력했으면 모형을 그 높이에 맞춤 (스스로 높이를 쓰는 모형은 제외)
+      holder.userData.refit = undefined;
       if (!hanging && item.tall && !TALL_NATIVE.has(mk)) {
-        const h = new THREE.Box3().setFromObject(holder).max.y;
-        if (h > 0.1) holder.scale.y = item.tall / h;
+        const tall = item.tall;
+        const refit = () => {
+          let h = 0;
+          for (const o of holder.children) h = Math.max(h, localTop(o));
+          if (h > 0.1) holder.scale.y = tall / h;
+        };
+        refit();
+        holder.userData.refit = refit;
       }
     };
     draw(PAL[colorOf(item)], colorOf(item));
@@ -1249,7 +1284,8 @@ function hangingHeadphones(ctx: ModelCtx, w: number, p: Pal, top: number): THREE
     ear.rotation.z = Math.PI / 2;
     out.push(cup, ear);
   }
-  return out;
+  // 모델의 머리띠 안쪽 높이(0.937)가 걸이 윗면에 오게
+  return [realModel(ctx, HEADPHONES_URL, w, p, out, (o) => void (o.position.y = top - w * 0.937))];
 }
 
 /** 올린 3D 모델을 제품 자리(가로 w × 깊이 d)에 맞춰 놓음: 비율은 그대로, 바닥 가운데 기준 */
@@ -1269,6 +1305,44 @@ function glbItem(ctx: ModelCtx, url: string, w: number, d: number): THREE.Object
     g.add(m);
   });
   return [g];
+}
+
+/** 물들인 재질: 원본·색마다 한 번만 만들어 같이 씀 */
+const tints = new WeakMap<THREE.Material, Map<string, THREE.Material>>();
+function tinted(orig: THREE.Material, color: string): THREE.Material {
+  let byColor = tints.get(orig);
+  if (!byColor) tints.set(orig, (byColor = new Map()));
+  let m = byColor.get(color);
+  if (!m) byColor.set(color, (m = Object.assign(orig.clone(), { color: new THREE.Color(color) })));
+  return m;
+}
+
+/**
+ * 앱에 넣어 둔 진짜 3D 모델(scale = 모델 1단위가 몇 cm인지, public/_expo/models: 맥 앱은 _expo·assets 밑만 받아 오고, assets는 개발 서버가 못 줌). 다 받기 전이나 못 받으면 코드 모형(fallback)을 보여 줌.
+ * 색을 바꿀 부분은 밝은 회색으로 칠해 두고 재질 이름 끝을 _tint로 → 검정·사진에서 뽑은 색으로 물들임.
+ * place: 눕히거나 거치대에 거는 등 놓는 자세
+ */
+function realModel(ctx: ModelCtx, url: string, scale: number, p: Pal, fallback: THREE.Object3D[], place?: (m: THREE.Object3D) => void): THREE.Group {
+  const g = new THREE.Group();
+  const temp = new THREE.Group();
+  temp.add(...fallback);
+  g.add(temp);
+  ctx.glb(url, (src) => {
+    const m = src.clone(true);
+    m.scale.multiplyScalar(scale);
+    place?.(m);
+    if (p !== PAL.white)
+      m.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh || Array.isArray(mesh.material) || !mesh.material.name.endsWith("_tint")) return;
+        mesh.material = tinted(mesh.material, p === PAL.black ? "#3a3a3f" : p.body);
+      });
+    temp.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+    g.remove(temp);
+    g.add(m);
+    g.parent?.userData.refit?.(); // 높이를 입력한 사진 제품: 새 모양으로 높이를 다시 맞춤
+  });
+  return g;
 }
 
 /** 제품 하나의 3D 모형 (원점 = 제품 바닥 가운데) */
