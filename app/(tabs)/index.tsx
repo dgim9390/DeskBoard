@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
-import { Platform, Pressable, Text, View, useWindowDimensions } from "react-native";
+import { Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { useNavigation } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { DeskBar } from "@/components/DeskBar";
+import { AuthButton } from "@/components/AuthButton";
 import { DeskCanvas } from "@/components/DeskCanvas";
+import { DeskLayers } from "@/components/DeskLayers";
 import { AddProductModal } from "@/components/AddProductModal";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { ItemPicker } from "@/components/ItemPicker";
@@ -12,6 +14,7 @@ import { SaveSetupModal } from "@/components/SaveSetupModal";
 import { SelectedBar } from "@/components/SelectedBar";
 import type { CATALOG } from "@/data/catalog";
 import { eulReul } from "@/lib/josa";
+import { WIDE } from "@/lib/layout";
 import { suggestPosition } from "@/lib/placement";
 import { measureModel, pickModelFile } from "@/lib/modelFile";
 import { toast } from "@/lib/toast";
@@ -40,6 +43,8 @@ function usePickerCollapsed(): [boolean, (v: boolean) => void] {
   return [v, set];
 }
 
+const WIDE_LAYERS = 1120; // 이보다 좁으면 왼쪽 제품 목록을 빼서 책상 자리를 남김
+
 export default function SimulatorScreen() {
   const addDeskItem = useDeskStore((s) => s.addDeskItem);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -50,6 +55,9 @@ export default function SimulatorScreen() {
   const itemCount = useDeskStore((s) => s.deskItems.length);
   const [clearOpen, setClearOpen] = useState(false);
   const navigation = useNavigation();
+  const { width: screenW } = useWindowDimensions();
+  const wide = screenW >= WIDE;
+  const setupName = useDeskStore((s) => s.savedSetups.find((x) => x.id === s.activeSetupId)?.name);
   const [saveOpen, setSaveOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
@@ -57,8 +65,10 @@ export default function SimulatorScreen() {
   // 오른쪽 상단 저장 버튼
   useLayoutEffect(() => {
     navigation.setOptions({
+      headerTitle: wide ? (setupName ?? "") : "", // 넓은 화면은 가운데에 지금 셋업 이름
       headerRight: () => (
         <View className="mr-4 flex-row items-center" style={{ gap: 8 }}>
+          {wide && <AuthButton />}
           <Pressable
             onPress={() => setHelpOpen(true)}
             accessibilityRole="button"
@@ -66,7 +76,7 @@ export default function SimulatorScreen() {
             hitSlop={8}
             className="h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 active:bg-zinc-800"
           >
-            <Ionicons name="help" size={16} color="#4b5058" />
+            <Ionicons name="help" size={16} color="#b6b8bd" />
           </Pressable>
           <Pressable
           onPress={() => setSaveOpen(true)}
@@ -75,13 +85,13 @@ export default function SimulatorScreen() {
           hitSlop={8}
           className={`flex-row items-center rounded-lg px-3 py-1.5 ${justSaved ? "bg-emerald-500/20" : "bg-indigo-500 active:bg-indigo-600"}`}
         >
-          <Ionicons name={justSaved ? "checkmark" : "save-outline"} size={15} color={justSaved ? "#059669" : "#fff"} />
-          <Text className={`ml-1 text-sm font-semibold ${justSaved ? "text-emerald-300" : "text-white"}`}>{justSaved ? "저장됨" : "저장"}</Text>
+          <Ionicons name={justSaved ? "checkmark" : "save-outline"} size={15} color={justSaved ? "#34d399" : "#fff"} />
+          <Text className={`ml-1 text-sm font-semibold ${justSaved ? "text-emerald-300" : "text-onaccent"}`}>{justSaved ? "저장됨" : "저장"}</Text>
           </Pressable>
         </View>
       ),
     });
-  }, [navigation, justSaved]);
+  }, [navigation, justSaved, wide, setupName]);
 
   // "저장됨" 표시는 잠깐만
   useEffect(() => {
@@ -212,13 +222,10 @@ export default function SimulatorScreen() {
     [addDeskItem],
   );
 
-  // 넓은 화면(맥 앱·PC)은 장비 추가를 오른쪽 세로 패널로, 좁은 화면(휴대폰)은 아래에
-  const { width: screenW } = useWindowDimensions();
-  const wide = screenW >= 900;
   const [pickerCollapsed, setPickerCollapsed] = usePickerCollapsed();
   const picker = (
     <ItemPicker
-      layout={wide ? "column" : "row"}
+      dock={wide}
       collapsed={pickerCollapsed}
       onToggleCollapsed={() => setPickerCollapsed(!pickerCollapsed)}
       onPick={handlePick}
@@ -229,25 +236,37 @@ export default function SimulatorScreen() {
     />
   );
   const bar = selectedItem ? (
-    <SelectedBar item={selectedItem} onDelete={() => remove(selectedItem.id)} onDuplicate={() => duplicate(selectedItem.id)} onSelect={setSelectedId} />
+    <SelectedBar item={selectedItem} onDelete={() => remove(selectedItem.id)} onDuplicate={() => duplicate(selectedItem.id)} onSelect={setSelectedId} panel={wide} />
   ) : (
-    <DeskBar />
+    <DeskBar panel={wide} />
   );
 
   return (
-    <View className="flex-1 bg-zinc-950 px-3 pb-3 pt-2" style={wide ? { flexDirection: "row", gap: 12 } : undefined}>
-      <View style={{ flex: 1 }}>
-        {/* 캔버스 (남는 공간 전부) */}
+    <View className={`flex-1 bg-zinc-950 ${wide ? "" : "px-3 pb-3 pt-2"}`}>
+      {/* 넓은 화면(맥 앱·PC): 왼쪽 제품 목록 · 가운데 책상 · 오른쪽 조절. 좁은 화면(휴대폰): 책상 아래에 막대 */}
+      <View style={{ flex: 1, flexDirection: "row" }}>
+        {screenW >= WIDE_LAYERS && (
+          <View className="border-r border-zinc-800" style={{ width: 220 }}>
+            <DeskLayers selectedId={selectedItem ? selectedId : null} onSelect={setSelectedId} />
+          </View>
+        )}
         <View style={{ flex: 1 }}>
-          <DeskCanvas selectedId={selectedId} onSelect={setSelectedId} onRequestClear={() => setClearOpen(true)} />
+          <DeskCanvas square={wide} selectedId={selectedId} onSelect={setSelectedId} onRequestClear={() => setClearOpen(true)} />
         </View>
-        {/* 선택/책상 바 (+ 좁은 화면이면 장비 목록) */}
+        {wide && (
+          <ScrollView className="border-l border-zinc-800" style={{ width: 292, flexGrow: 0 }}>
+            {bar}
+          </ScrollView>
+        )}
+      </View>
+      {wide ? (
+        <View className="border-t border-zinc-800 px-3 pb-3 pt-2">{picker}</View>
+      ) : (
         <View className="pt-3">
           {bar}
-          {!wide && picker}
+          {picker}
         </View>
-      </View>
-      {wide && <View style={{ width: pickerCollapsed ? 44 : 300 }}>{picker}</View>}
+      )}
 
       <AddProductModal
         visible={linkOpen}

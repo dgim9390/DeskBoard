@@ -77,7 +77,7 @@ export function AuthModal({ visible, initialMode, onClose }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
-        <Pressable className="flex-1 items-center justify-center bg-black/30 px-6" onPress={onClose} accessibilityLabel="닫기">
+        <Pressable className="flex-1 items-center justify-center bg-black/60 px-6" onPress={onClose} accessibilityLabel="닫기">
           <Pressable className="w-full max-w-sm rounded-2xl border border-zinc-700 bg-zinc-900 p-5" onPress={() => {}}>
             {/* 로그인 / 회원가입 전환 */}
             <View className="mb-4 flex-row rounded-lg bg-zinc-950 p-1">
@@ -102,7 +102,7 @@ export function AuthModal({ visible, initialMode, onClose }: Props) {
               value={email}
               onChangeText={setEmail}
               placeholder="이메일"
-              placeholderTextColor="#b4b9bf"
+              placeholderTextColor="#7d8089"
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="email-address"
@@ -115,7 +115,7 @@ export function AuthModal({ visible, initialMode, onClose }: Props) {
               value={password}
               onChangeText={setPassword}
               placeholder="비밀번호"
-              placeholderTextColor="#b4b9bf"
+              placeholderTextColor="#7d8089"
               secureTextEntry
               textContentType={mode === "login" ? "password" : "newPassword"}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
@@ -128,7 +128,7 @@ export function AuthModal({ visible, initialMode, onClose }: Props) {
                 value={password2}
                 onChangeText={setPassword2}
                 placeholder="비밀번호 확인"
-                placeholderTextColor="#b4b9bf"
+                placeholderTextColor="#7d8089"
                 secureTextEntry
                 textContentType="newPassword"
                 autoComplete="new-password"
@@ -157,7 +157,7 @@ export function AuthModal({ visible, initialMode, onClose }: Props) {
                 accessibilityLabel={mode === "login" ? "로그인 확인" : "회원가입 확인"}
                 className={`min-w-[64px] items-center rounded-lg bg-indigo-500 px-4 py-2.5 ${busy ? "opacity-60" : "active:bg-indigo-600"}`}
               >
-                {busy ? <ActivityIndicator size="small" color="#fff" /> : <Text className="text-sm font-semibold text-white">{mode === "login" ? "로그인" : "가입하기"}</Text>}
+                {busy ? <ActivityIndicator size="small" color="#10131c" /> : <Text className="text-sm font-semibold text-onaccent">{mode === "login" ? "로그인" : "가입하기"}</Text>}
               </Pressable>
             </View>
           </Pressable>

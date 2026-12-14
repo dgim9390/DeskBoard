@@ -1366,6 +1366,10 @@ export function buildItem(ctx: ModelCtx, item: DeskItem, opts: { hangTop?: numbe
     speaker.rotation.x = -0.06; // 받침대 윗판처럼 살짝 뒤로
     parts = [...BUILD["speaker-stand"]!(ctx, m.width, m.height, PAL[m.color], { ...item, tall: undefined }), speaker];
   }
+  else if (kind === "headphones" && item.mount?.kind === "headphone-stand") {
+    const m = item.mount;
+    parts = [...BUILD["headphone-stand"]!(ctx, m.width, m.height, PAL[m.color], item), ...hangingHeadphones(ctx, m.hostWidth, p, STAND_HOOK_TOP)];
+  }
   else if (BUILD[kind]) parts = BUILD[kind]!(ctx, w, d, p, item);
   else parts = genericModel(ctx, item, w, d, p);
   for (const o of parts) g.add(o);

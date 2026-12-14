@@ -30,24 +30,26 @@ function ToolButton({ icon, text, label, onPress, disabled, active, danger }: { 
       accessibilityLabel={label}
       accessibilityState={{ disabled, selected: active }}
       hitSlop={4}
-      className={`h-8 items-center justify-center rounded-full ${text ? "px-2.5" : "w-8"} ${active ? "bg-zinc-100" : "active:bg-zinc-800"} ${disabled ? "opacity-30" : ""}`}
+      className={`h-8 items-center justify-center rounded-lg ${text ? "px-2.5" : "w-8"} ${active ? "bg-zinc-700" : "active:bg-zinc-800"} ${disabled ? "opacity-30" : ""}`}
     >
-      {icon && <Ionicons name={icon} size={16} color={active ? "#ffffff" : danger ? "#dc2626" : "#33373d"} />}
-      {text && <Text className={`text-xs font-bold ${active ? "text-zinc-900" : "text-zinc-200"}`}>{text}</Text>}
+      {icon && <Ionicons name={icon} size={16} color={active ? "#a9c0ff" : danger ? "#f87171" : "#d6d7da"} />}
+      {text && <Text className={`text-xs font-bold ${active ? "text-indigo-300" : "text-zinc-200"}`}>{text}</Text>}
     </Pressable>
   );
 }
 
-const pill = "absolute top-2 flex-row items-center rounded-full border border-zinc-700 bg-zinc-900 p-0.5";
+const pill = "absolute top-2 flex-row items-center rounded-xl border border-zinc-700 bg-zinc-900 p-0.5";
 
 interface Props {
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   /** 책상 비우기 (확인 창은 부모가 띄움) */
   onRequestClear: () => void;
+  /** 패널 사이에 꽉 채움 (테두리·둥근 모서리 없음) */
+  square?: boolean;
 }
 
-export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
+export function DeskCanvas({ selectedId, onSelect, onRequestClear, square }: Props) {
   const router = useRouter();
   const desk = useDeskStore((s) => s.desk);
   const deskItems = useDeskStore((s) => s.deskItems);
@@ -77,6 +79,8 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
   const room = LIGHTING[lighting].room;
   const grid = lighting === "day" ? "#000" : "#fff"; // 밝은 바닥엔 검은 선, 어두운 조명엔 흰 선
 
+  const onFloor = lighting === "day" ? "#5c6068" : "#b6b8bd"; // 바닥 위 글자: 낮 조명은 바닥이 밝음
+
   const saveImage = async () => {
     if (Platform.OS !== "web") return toast("이미지 저장은 웹과 맥 앱에서 쓸 수 있어요");
     onSelect(null); // 선택 테두리·핸들은 빼고 찍기
@@ -93,7 +97,7 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
   };
 
   return (
-    <View ref={rootRef} onLayout={onLayout} className="flex-1 overflow-hidden rounded-2xl border border-zinc-800" style={{ backgroundColor: room }}>
+    <View ref={rootRef} onLayout={onLayout} className={`flex-1 overflow-hidden ${square ? "" : "rounded-2xl border border-zinc-800"}`} style={{ backgroundColor: room }}>
       {view3d ? (
         <Desk3DView selectedId={selectedId} onSelect={onSelect} hideUi={exporting} />
       ) : (
@@ -133,13 +137,13 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
                 <Rect x={0} y={0} width="100%" height="100%" fill="url(#floorGrid)" />
               </Svg>
 
-              <Text pointerEvents="none" className="absolute text-center text-[11px] text-zinc-500" style={{ left, width: dw, top: top - 20 }}>
+              <Text pointerEvents="none" className="absolute text-center text-[11px]" style={{ left, width: dw, top: top - 20, color: onFloor }}>
                 {desk.width} cm
               </Text>
               <Text
                 pointerEvents="none"
-                className="absolute text-center text-[11px] text-zinc-500"
-                style={{ left: left - 40, width: 60, top: top + dd / 2 - 8, transform: [{ rotate: "-90deg" }] }}
+                className="absolute text-center text-[11px]"
+                style={{ left: left - 40, width: 60, top: top + dd / 2 - 8, color: onFloor, transform: [{ rotate: "-90deg" }] }}
               >
                 {desk.depth} cm
               </Text>
@@ -199,8 +203,8 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
                       accessibilityLabel="추천 셋업으로 시작하기"
                       className="mt-3 flex-row items-center rounded-full bg-indigo-500 px-4 py-2 active:bg-indigo-600"
                     >
-                      <Ionicons name="albums-outline" size={14} color="#fff" />
-                      <Text className="ml-1.5 text-xs font-semibold text-white">추천 셋업으로 시작하기</Text>
+                      <Ionicons name="albums-outline" size={14} color="#10131c" />
+                      <Text className="ml-1.5 text-xs font-semibold text-onaccent">추천 셋업으로 시작하기</Text>
                     </Pressable>
                   </View>
                 </View>
@@ -216,8 +220,8 @@ export function DeskCanvas({ selectedId, onSelect, onRequestClear }: Props) {
       {exporting ? (
         // 저장 이미지에만 들어가는 표시
         <View pointerEvents="none" className="absolute bottom-3 right-4 flex-row items-center">
-          <Text className="text-xs font-bold tracking-wide text-zinc-400">DeskBoard</Text>
-          <Text className="ml-2 text-[11px] text-zinc-500">
+          <Text className="text-xs font-bold tracking-wide" style={{ color: onFloor }}>DeskBoard</Text>
+          <Text className="ml-2 text-[11px]" style={{ color: onFloor }}>
             {desk.width}×{desk.depth}cm · 장비 {deskItems.length}개
           </Text>
         </View>

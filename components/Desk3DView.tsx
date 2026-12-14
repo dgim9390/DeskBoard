@@ -69,7 +69,7 @@ export function Desk3DView({ selectedId, onSelect, hideUi }: Props) {
       <View ref={hostRef} style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }} />
       {status !== "ready" && (
         <View pointerEvents="none" className="absolute inset-0 items-center justify-center">
-          {status === "loading" ? <ActivityIndicator color="#0c7fc2" /> : <Text className="text-sm text-zinc-400">이 기기에서는 3D를 표시할 수 없어요</Text>}
+          {status === "loading" ? <ActivityIndicator color="#a9c0ff" /> : <Text className="text-sm text-zinc-400">이 기기에서는 3D를 표시할 수 없어요</Text>}
         </View>
       )}
       {status === "ready" && !hideUi && (
@@ -83,7 +83,7 @@ export function Desk3DView({ selectedId, onSelect, hideUi }: Props) {
             accessibilityLabel="시점 처음으로"
             className="absolute bottom-3 right-3 h-8 flex-row items-center rounded-full border border-zinc-700 bg-zinc-900 px-3 active:bg-zinc-800"
           >
-            <Ionicons name="scan-outline" size={14} color="#33373d" />
+            <Ionicons name="scan-outline" size={14} color="#d6d7da" />
             <Text className="ml-1 text-xs text-zinc-200">시점 초기화</Text>
           </Pressable>
         </>

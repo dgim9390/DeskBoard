@@ -72,7 +72,7 @@ function createWindow() {
     minWidth: 420,
     minHeight: 700,
     title: "DeskBoard",
-    backgroundColor: "#f5f6f8",
+    backgroundColor: "#17181b",
     show: false,
     webPreferences: {
       contextIsolation: true,

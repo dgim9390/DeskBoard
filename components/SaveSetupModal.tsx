@@ -23,7 +23,7 @@ export function SaveSetupModal({ visible, defaultName, onCancel, onConfirm }: Pr
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
-        <Pressable className="flex-1 items-center justify-center bg-black/30 px-6" onPress={onCancel} accessibilityLabel="닫기">
+        <Pressable className="flex-1 items-center justify-center bg-black/60 px-6" onPress={onCancel} accessibilityLabel="닫기">
           {/* 카드 안쪽 탭은 닫기로 전달되지 않게 */}
           <Pressable className="w-full max-w-sm rounded-2xl border border-zinc-700 bg-zinc-900 p-5" onPress={() => {}}>
             <Text className="text-lg font-bold text-zinc-100">셋업 저장</Text>
@@ -33,7 +33,7 @@ export function SaveSetupModal({ visible, defaultName, onCancel, onConfirm }: Pr
               value={name}
               onChangeText={setName}
               placeholder={defaultName}
-              placeholderTextColor="#b4b9bf"
+              placeholderTextColor="#7d8089"
               returnKeyType="done"
               onSubmitEditing={submit}
               maxLength={30}
@@ -55,7 +55,7 @@ export function SaveSetupModal({ visible, defaultName, onCancel, onConfirm }: Pr
                 accessibilityLabel="확인"
                 className="rounded-lg bg-indigo-500 px-4 py-2.5 active:bg-indigo-600"
               >
-                <Text className="text-sm font-semibold text-white">확인</Text>
+                <Text className="text-sm font-semibold text-onaccent">확인</Text>
               </Pressable>
             </View>
           </Pressable>

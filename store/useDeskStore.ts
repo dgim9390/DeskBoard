@@ -38,7 +38,7 @@ export const defaultColor = (kind?: ProductKind): ItemColor => (kind && WHITE_BY
 export const MIN_ITEM_CM = 2;
 export const DESK_LIMITS = { minW: 60, maxW: 300, minD: 40, maxD: 150 };
 
-/** 다른 장비에 결합된 액세서리(모니터 암, 노트북 받침대, 수직 거치대). 분리하면 원래 아이템으로 복원 */
+/** 다른 장비에 결합된 액세서리(모니터 암, 노트북 받침대, 헤드폰 거치대 등). 분리하면 원래 아이템으로 복원 */
 export interface Mount {
   kind: ProductKind;
   name: string;
@@ -237,6 +237,8 @@ export const MOUNT_RULES: MountRule[] = [
   { accessory: "laptop-vertical-stand", isHost: isLaptop, size: (h, a) => ({ width: a.width, height: Math.max(h.width, a.height) }), pinBack: false },
   // 스피커를 받침대 위에 올림: 위에서 보면 둘 중 큰 쪽
   { accessory: "speaker-stand", isHost: (i) => i.kind === "speaker", size: (h, a) => ({ width: Math.max(h.width, a.width), height: Math.max(h.height, a.height) }), pinBack: false },
+  // 헤드폰을 거치대에 걺: 위에서 보면 헤드폰 폭 × 거치대 깊이
+  { accessory: "headphone-stand", isHost: (i) => i.kind === "headphones", size: (h, a) => ({ width: Math.max(h.width, a.width), height: a.height }), pinBack: false },
 ];
 
 const MOUNT_KINDS = MOUNT_RULES.map((r) => r.accessory);
@@ -579,6 +581,11 @@ const COALESCE: Partial<Record<Tracked, (args: unknown[]) => string>> = {
   updateItemSize: (a) => `size:${a[0]}`,
   updateItemPosition: (a) => `move:${a[0]}`,
   setItemTall: (a) => `tall:${a[0]}`,
+  // 각도·높이 막대를 끄는 동안은 한 단계 (피벗·띄우기 등은 빈 값 = 묶지 않음)
+  setItemPose: (a) => {
+    const k = Object.keys(a[1] as object).join();
+    return ["tilt", "swivel", "raise"].includes(k) ? `pose:${a[0]}:${k}` : "";
+  },
 };
 
 function trackHistory() {

@@ -58,8 +58,8 @@ export function TemplateGallery() {
                 accessibilityLabel={`${t.name} 셋업으로 시작`}
                 className="mt-3 flex-row items-center justify-center rounded-lg bg-indigo-500 py-2 active:bg-indigo-600"
               >
-                <Ionicons name="arrow-forward" size={13} color="#fff" />
-                <Text className="ml-1.5 text-xs font-semibold text-white">이 셋업으로 시작</Text>
+                <Ionicons name="arrow-forward" size={13} color="#10131c" />
+                <Text className="ml-1.5 text-xs font-semibold text-onaccent">이 셋업으로 시작</Text>
               </Pressable>
             </View>
           </View>

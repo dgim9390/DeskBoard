@@ -6,11 +6,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#f5f6f8",
+    "backgroundColor": "#17181b",
     "plugins": ["expo-router"],
     "experiments": { "typedRoutes": true },
     "ios": { "supportsTablet": true },
-    "android": { "backgroundColor": "#f5f6f8" },
+    "android": { "backgroundColor": "#17181b" },
     "web": { "name": "DeskBoard - 데스크보드", "shortName": "DeskBoard" }
   }
 }

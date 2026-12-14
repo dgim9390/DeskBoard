@@ -81,7 +81,7 @@ export function SizeFields({ w, h, min, onChange, resetKey, tall }: Props) {
             style={fieldStyle}
             value={tt}
             placeholder="높이"
-            placeholderTextColor="#b4b9bf"
+            placeholderTextColor="#7d8089"
             onChangeText={(t) => {
               setTt(t);
               if (!t.trim()) return tall.onChange(undefined); // 비우면 자동

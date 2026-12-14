@@ -7,10 +7,10 @@ import { Toast } from "@/components/Toast";
 
 export default function RootLayout() {
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: "#f5f6f8" }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: "#17181b" }}>
       <SafeAreaProvider>
         <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#f5f6f8" } }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#17181b" } }} />
         <Toast />
       </SafeAreaProvider>
     </GestureHandlerRootView>

@@ -1190,15 +1190,29 @@ const headphoneStandArt = (p: Pal): Art => ({
     <>
       <Defs>
         {L(p, "hsBase", [[0, p.metal1], [1, p.metal0]])}
-        {L(p, "hpBody", [[0, p.body0], [1, p.body1]])}
+        {L(p, "hsHook", [[0, p.body0], [1, p.body1]])}
       </Defs>
       <Circle cx={67} cy={70} r={60} fill="#000" opacity={0.14} />
       <Circle cx={65} cy={65} r={58} fill={U(p, "hsBase")} stroke={p.edge} />
-      {/* 걸려 있는 헤드폰: 위에서 보면 헤드밴드와 양쪽 이어컵 */}
-      <Rect x={22} y={52} width={86} height={24} rx={12} fill="#000" opacity={0.2} transform="translate(2 5)" />
-      <Rect x={22} y={52} width={86} height={24} rx={12} fill={U(p, "hpBody")} stroke={p.edge} />
-      {[14, 116].map((cx) => (
-        <Rect key={cx} x={cx - 12} y={36} width={24} height={56} rx={11} fill={U(p, "hpBody")} stroke={p.edge} />
+      {/* 걸이: 위에서 보면 가로 막대 */}
+      <Rect x={20} y={57} width={90} height={16} rx={8} fill="#000" opacity={0.2} transform="translate(2 6)" />
+      <Rect x={20} y={57} width={90} height={16} rx={8} fill={U(p, "hsHook")} stroke={p.edge} />
+    </>
+  ),
+});
+
+/** 거치대에 걸린 헤드폰: 위에서 보면 거치대 위로 머리띠와 양쪽 이어컵 */
+const headphonesOnStandArt = (p: Pal, standPal: Pal): Art => ({
+  w: 170,
+  h: 130,
+  node: (
+    <>
+      <Defs>{L(p, "hpBody", [[0, p.body0], [1, p.body1]])}</Defs>
+      <G transform="translate(20 0)">{headphoneStandArt(standPal).node}</G>
+      <Rect x={20} y={52} width={130} height={26} rx={13} fill="#000" opacity={0.2} transform="translate(2 5)" />
+      <Rect x={20} y={52} width={130} height={26} rx={13} fill={U(p, "hpBody")} stroke={p.edge} />
+      {[20, 150].map((cx) => (
+        <Rect key={cx} x={cx - 17} y={27} width={34} height={76} rx={15} fill={U(p, "hpBody")} stroke={p.edge} />
       ))}
     </>
   ),
@@ -1584,6 +1598,7 @@ function buildArt(kind: ProductKind, p: Pal, mount?: MountInfo, dims?: { w: numb
       ),
     };
   }
+  if (mount?.kind === "headphone-stand") return headphonesOnStandArt(p, PAL[mount.color]);
   if (mount?.kind === "laptop-vertical-stand") return laptopInVerticalStand(p, PAL[mount.color], (dims?.h ?? 31) * 10);
   const art = ART[kind](p);
   return mount?.kind === "laptop-stand" ? onStand(art, PAL[mount.color]) : art;

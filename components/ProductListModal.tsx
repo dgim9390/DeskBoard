@@ -18,12 +18,12 @@ export function ProductListModal({ visible, items, onClose }: { visible: boolean
   ]);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable className="flex-1 items-center justify-center bg-black/30 px-6" onPress={onClose} accessibilityLabel="닫기">
+      <Pressable className="flex-1 items-center justify-center bg-black/60 px-6" onPress={onClose} accessibilityLabel="닫기">
         <Pressable className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-900" style={{ maxHeight: "85%" }} onPress={() => {}}>
           <View className="flex-row items-center border-b border-zinc-800 px-5 py-4">
             <Text className="flex-1 text-lg font-bold text-zinc-100">이 셋업의 제품 {rows.length}개</Text>
             <Pressable onPress={onClose} hitSlop={8} accessibilityRole="button" accessibilityLabel="닫기">
-              <Ionicons name="close" size={20} color="#6b7280" />
+              <Ionicons name="close" size={20} color="#a3a6ad" />
             </Pressable>
           </View>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 8 }}>
@@ -45,8 +45,8 @@ export function ProductListModal({ visible, items, onClose }: { visible: boolean
                   accessibilityLabel={`${r.name} ${r.link ? "제품 페이지" : "쿠팡에서 찾기"}`}
                   className="flex-row items-center rounded-lg bg-indigo-500 px-3 py-1.5 active:bg-indigo-600"
                 >
-                  <Ionicons name={r.link ? "open-outline" : "cart-outline"} size={14} color="#fff" />
-                  <Text className="ml-1 text-xs font-semibold text-white">{r.link ? "제품 페이지" : "쿠팡에서 찾기"}</Text>
+                  <Ionicons name={r.link ? "open-outline" : "cart-outline"} size={14} color="#10131c" />
+                  <Text className="ml-1 text-xs font-semibold text-onaccent">{r.link ? "제품 페이지" : "쿠팡에서 찾기"}</Text>
                 </Pressable>
               </View>
             ))}

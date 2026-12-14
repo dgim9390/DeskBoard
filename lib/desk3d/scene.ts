@@ -455,8 +455,8 @@ export function createDesk3D(
 
     for (const item of items) {
       const c = center(item, desk);
-      // 헤드폰을 거치대 위에 놓으면 걸이에 걸린 모양으로, 거치대 자리·방향에 맞춰 둠
-      const stand = isHeadphones(item) ? stands.find((s) => contains(s, desk, c.x, c.z)) : undefined;
+      // 결합하지 않은 헤드폰(사진 제품 등)을 거치대 위에 놓으면 걸이에 걸린 모양으로, 거치대 자리·방향에 맞춰 둠
+      const stand = isHeadphones(item) && !item.mount ? stands.find((s) => contains(s, desk, c.x, c.z)) : undefined;
       const obj = buildItem(ctx, item, { hangTop: stand && hookTop(stand) });
       obj.position.set(c.x, baseOf(item), c.z);
       obj.rotation.y = (-item.rotation * Math.PI) / 180;

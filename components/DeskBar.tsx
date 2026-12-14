@@ -49,22 +49,22 @@ function Swatch({ color, label, on, onPress }: { color: string; label: string; o
       accessibilityState={{ selected: on }}
       hitSlop={4}
       className="mr-1.5 h-7 w-7 items-center justify-center rounded-full"
-      style={{ borderWidth: 2, borderColor: on ? "#2b9fe6" : "transparent" }}
+      style={{ borderWidth: 2, borderColor: on ? "#a9c0ff" : "transparent" }}
     >
       <View
         className="h-5 w-5 rounded-full"
         style={{
           backgroundColor: color,
           borderWidth: 1,
-          borderColor: "#b4b9bf",
+          borderColor: "#7d8089",
         }}
       />
     </Pressable>
   );
 }
 
-/** 선택된 장비가 없을 때: 평소엔 한 줄 요약, 누르면 책상 크기 · 상판 · 방(3D) 설정 */
-export function DeskBar() {
+/** 선택된 장비가 없을 때: 평소엔 한 줄 요약, 누르면 책상 크기 · 상판 · 방(3D) 설정. panel: 오른쪽 패널에 늘 펼쳐 둠 */
+export function DeskBar({ panel }: { panel?: boolean }) {
   const desk = useDeskStore((s) => s.desk);
   const setDeskSize = useDeskStore((s) => s.setDeskSize);
   const setDeskMaterial = useDeskStore((s) => s.setDeskMaterial);
@@ -74,23 +74,30 @@ export function DeskBar() {
   const wall = desk.wall ?? WALLS[0].value;
 
   return (
-    <View className="mb-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2">
-      <Pressable
-        onPress={() => setOpen((v) => !v)}
-        accessibilityRole="button"
-        accessibilityLabel={open ? "책상 설정 접기" : "책상 설정 펼치기"}
-        className="flex-row items-center py-0.5"
-      >
-        <Ionicons name="options-outline" size={16} color="#6b7280" />
-        <Text className="ml-1.5 text-sm font-semibold text-zinc-100">책상 설정</Text>
-        <Text className="ml-2 flex-1 text-xs text-zinc-500" numberOfLines={1}>
-          {desk.width}×{desk.depth}cm · {MATERIALS[material].label}
-        </Text>
-        <Ionicons name={open ? "chevron-up" : "chevron-down"} size={16} color="#6b7280" />
-      </Pressable>
+    <View className={panel ? "p-4" : "mb-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2"}>
+      {panel ? (
+        <>
+          <Text className="text-lg font-semibold text-zinc-100">책상 설정</Text>
+          <Text className="text-sm text-zinc-400">제품을 누르면 크기·색·각도가 나와요</Text>
+        </>
+      ) : (
+        <Pressable
+          onPress={() => setOpen((v) => !v)}
+          accessibilityRole="button"
+          accessibilityLabel={open ? "책상 설정 접기" : "책상 설정 펼치기"}
+          className="flex-row items-center py-0.5"
+        >
+          <Ionicons name="options-outline" size={16} color="#a3a6ad" />
+          <Text className="ml-1.5 text-sm font-semibold text-zinc-100">책상 설정</Text>
+          <Text className="ml-2 flex-1 text-xs text-zinc-500" numberOfLines={1}>
+            {desk.width}×{desk.depth}cm · {MATERIALS[material].label}
+          </Text>
+          <Ionicons name={open ? "chevron-up" : "chevron-down"} size={16} color="#a3a6ad" />
+        </Pressable>
+      )}
 
-      {open && (
-        <View className="mt-2" style={{ rowGap: 8 }}>
+      {(open || panel) && (
+        <View className={panel ? "mt-4" : "mt-2"} style={{ rowGap: panel ? 14 : 8 }}>
           <View className="flex-row items-center">
             <Text className="mr-2 w-8 text-xs text-zinc-400">크기</Text>
             <SizeFields w={desk.width} h={desk.depth} min={{ w: DESK_LIMITS.minW, h: DESK_LIMITS.minD }} onChange={setDeskSize} resetKey="desk" />

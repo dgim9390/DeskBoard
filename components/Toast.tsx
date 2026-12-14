@@ -59,7 +59,7 @@ export function Toast() {
                 current.icon as React.ComponentProps<typeof Ionicons>["name"]
               }
               size={16}
-              color="#0c7fc2"
+              color="#a9c0ff"
               style={{ marginRight: 8 }}
             />
           )}

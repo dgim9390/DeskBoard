@@ -242,7 +242,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
-        <Pressable className="flex-1 items-center justify-center bg-black/30 px-4 py-10" onPress={onClose} accessibilityLabel="닫기">
+        <Pressable className="flex-1 items-center justify-center bg-black/60 px-4 py-10" onPress={onClose} accessibilityLabel="닫기">
           <Pressable className="max-h-full w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900" onPress={() => {}}>
             <ScrollView contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
               <Text className="text-lg font-bold text-zinc-100">링크로 제품 추가</Text>
@@ -250,7 +250,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                 <Text className="font-semibold text-zinc-200">제조사 공식 홈페이지</Text>의 제품 페이지 링크를 붙여 넣으세요.
               </Text>
               <View className="mt-2 flex-row rounded-lg bg-zinc-950 px-3 py-2">
-                <Ionicons name="information-circle-outline" size={14} color="#6b7280" style={{ marginTop: 1 }} />
+                <Ionicons name="information-circle-outline" size={14} color="#a3a6ad" style={{ marginTop: 1 }} />
                 <Text className="ml-1.5 flex-1 text-xs leading-4 text-zinc-500">
                   예) 로지텍·애플·키크론·BenQ 공식몰 ✅{"\n"}
                   쿠팡·네이버 스마트스토어 같은 쇼핑몰 링크는 지원하지 않아요. 이름·크기를 직접 넣고 사진을 올려 주세요.
@@ -263,7 +263,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                   value={url}
                   onChangeText={setUrl}
                   placeholder="https://www.logitech.com/…"
-                  placeholderTextColor="#b4b9bf"
+                  placeholderTextColor="#7d8089"
                   autoCapitalize="none"
                   autoCorrect={false}
                   keyboardType="url"
@@ -279,7 +279,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                   accessibilityLabel="불러오기"
                   className={`h-10 min-w-[76px] items-center justify-center rounded-lg px-3 ${loading || !url.trim() ? "bg-zinc-800" : "bg-indigo-500 active:bg-indigo-600"}`}
                 >
-                  {loading ? <ActivityIndicator size="small" color="#fff" /> : <Text className="text-sm font-semibold text-white">불러오기</Text>}
+                  {loading ? <ActivityIndicator size="small" color="#10131c" /> : <Text className="text-sm font-semibold text-onaccent">불러오기</Text>}
                 </Pressable>
               </View>
               {!editing && (
@@ -293,7 +293,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                 <View>
                   {/* 미리보기 */}
                   <View className="mt-4 flex-row items-center rounded-xl bg-zinc-950 p-3">
-                    <View className="mr-3 h-16 w-20 items-center justify-center rounded-lg bg-[#eef0f3]">
+                    <View className="mr-3 h-16 w-20 items-center justify-center rounded-lg bg-[#c9ccd3]">
                       <ProductImage
                         kind={display === "photo" && finalPhoto ? "photo" : shape}
                         imageUrl={finalPhoto}
@@ -315,7 +315,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                   </View>
 
                   <Text className={label}>이름</Text>
-                  <TextInput value={name} onChangeText={setName} placeholder="예: 로지텍 MX Keys S" placeholderTextColor="#b4b9bf" accessibilityLabel="제품 이름" className={input} onBlur={() => !preview && name && applyGuess(name, undefined, sizeTouched)} />
+                  <TextInput value={name} onChangeText={setName} placeholder="예: 로지텍 MX Keys S" placeholderTextColor="#7d8089" accessibilityLabel="제품 이름" className={input} onBlur={() => !preview && name && applyGuess(name, undefined, sizeTouched)} />
 
                   <Text className={label}>크기 (가로 × 깊이 × 높이, cm)</Text>
                   <View className="flex-row items-center">
@@ -323,7 +323,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                     <Text className="mx-1.5 text-zinc-500">×</Text>
                     <TextInput value={h} onChangeText={(t) => { setH(t); setSizeTouched(true); }} keyboardType="decimal-pad" accessibilityLabel="깊이 cm" className={`${input} text-center`} style={{ width: 62 }} />
                     <Text className="mx-1.5 text-zinc-500">×</Text>
-                    <TextInput value={tall} onChangeText={setTall} placeholder="자동" placeholderTextColor="#b4b9bf" keyboardType="decimal-pad" accessibilityLabel="높이 cm" className={`${input} text-center`} style={{ width: 62 }} />
+                    <TextInput value={tall} onChangeText={setTall} placeholder="자동" placeholderTextColor="#7d8089" keyboardType="decimal-pad" accessibilityLabel="높이 cm" className={`${input} text-center`} style={{ width: 62 }} />
                     <Text className="ml-1.5 text-xs text-zinc-500">cm</Text>
                     <Pressable
                       onPress={() => {
@@ -334,7 +334,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                       accessibilityLabel="가로 세로 바꾸기"
                       className="ml-auto flex-row items-center rounded-lg border border-zinc-700 px-2.5 py-2 active:bg-zinc-800"
                     >
-                      <Ionicons name="swap-horizontal" size={14} color="#4b5058" />
+                      <Ionicons name="swap-horizontal" size={14} color="#b6b8bd" />
                       <Text className="ml-1 text-xs text-zinc-300">바꾸기</Text>
                     </Pressable>
                   </View>
@@ -374,7 +374,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                           }}
                           editable={!imageUrl.startsWith("data:")}
                           placeholder="사진 주소 (https://…jpg)"
-                          placeholderTextColor="#b4b9bf"
+                          placeholderTextColor="#7d8089"
                           autoCapitalize="none"
                           autoCorrect={false}
                           accessibilityLabel="사진 주소"
@@ -387,7 +387,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                             accessibilityLabel={imageUrl.startsWith("data:") ? "올린 사진 지우기" : "사진 올리기"}
                             className="h-10 flex-row items-center rounded-lg border border-zinc-700 px-2.5 active:bg-zinc-800"
                           >
-                            <Ionicons name={imageUrl.startsWith("data:") ? "close" : "cloud-upload-outline"} size={15} color="#4b5058" />
+                            <Ionicons name={imageUrl.startsWith("data:") ? "close" : "cloud-upload-outline"} size={15} color="#b6b8bd" />
                             <Text className="ml-1 text-xs text-zinc-300">{imageUrl.startsWith("data:") ? "지우기" : "사진 올리기"}</Text>
                           </Pressable>
                         )}
@@ -410,7 +410,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                                   accessibilityLabel="이 사진 쓰기"
                                   accessibilityState={{ selected: on }}
                                   className="h-14 w-14 overflow-hidden rounded-lg bg-white"
-                                  style={{ borderWidth: 2, borderColor: on ? "#2b9fe6" : "transparent" }}
+                                  style={{ borderWidth: 2, borderColor: on ? "#a9c0ff" : "transparent" }}
                                 >
                                   <Image source={{ uri: u }} style={{ width: "100%", height: "100%" }} resizeMode="contain" />
                                 </Pressable>
@@ -425,12 +425,12 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                         <View className="mt-2 flex-row items-center rounded-lg bg-zinc-950 px-3 py-2">
                           {cut?.status === "working" || !cut ? (
                             <>
-                              <ActivityIndicator size="small" color="#0c7fc2" />
+                              <ActivityIndicator size="small" color="#a9c0ff" />
                               <Text className="ml-2 flex-1 text-xs text-zinc-400">배경 지우는 중…</Text>
                             </>
                           ) : cut.status === "done" ? (
                             <>
-                              <Ionicons name="cut-outline" size={15} color={useCutout ? "#059669" : "#8a9099"} />
+                              <Ionicons name="cut-outline" size={15} color={useCutout ? "#34d399" : "#8f939b"} />
                               <Text className={`ml-2 flex-1 text-xs ${useCutout ? "text-emerald-300" : "text-zinc-500"}`}>{useCutout ? "배경을 지웠어요" : "원래 사진 그대로 쓰기"}</Text>
                               <Pressable
                                 onPress={() => setUseCutout((v) => !v)}
@@ -515,9 +515,9 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                           accessibilityLabel={c === "black" ? "블랙" : "화이트"}
                           accessibilityState={{ selected: color === c }}
                           className="mr-1.5 h-7 w-7 items-center justify-center rounded-full"
-                          style={{ borderWidth: 2, borderColor: color === c ? "#2b9fe6" : "transparent" }}
+                          style={{ borderWidth: 2, borderColor: color === c ? "#a9c0ff" : "transparent" }}
                         >
-                          <View className="h-5 w-5 rounded-full" style={{ backgroundColor: c === "black" ? "#18181b" : "#f4f4f5", borderWidth: 1, borderColor: "#b4b9bf" }} />
+                          <View className="h-5 w-5 rounded-full" style={{ backgroundColor: c === "black" ? "#18181b" : "#f4f4f5", borderWidth: 1, borderColor: "#7d8089" }} />
                         </Pressable>
                       ))}
                     </View>
@@ -536,7 +536,7 @@ export function AddProductModal({ visible, onClose, onAdd }: Props) {
                   accessibilityLabel="책상에 놓기"
                   className={`rounded-lg px-4 py-2.5 ${canAdd ? "bg-indigo-500 active:bg-indigo-600" : "bg-zinc-800"}`}
                 >
-                  <Text className={`text-sm font-semibold ${canAdd ? "text-white" : "text-zinc-500"}`}>책상에 놓기</Text>
+                  <Text className={`text-sm font-semibold ${canAdd ? "text-onaccent" : "text-zinc-500"}`}>책상에 놓기</Text>
                 </Pressable>
               </View>
             </ScrollView>

@@ -7,18 +7,18 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
     icon: "grid-outline",
     title: "배치하기",
     lines: [
-      "오른쪽 '장비 추가'에서 제품을 눌러 책상에 놓아요.",
-      "제품을 끌어서 옮기고, 아래 막대에서 색 · 회전 · 삭제를 해요. 크기(cm) · 복제 · 순서는 ⋯(더보기)에 있어요.",
+      "아래 장비 목록에서 제품을 눌러 책상에 놓아요.",
+      "제품을 끌어서 옮기고, 누르면 색 · 크기(cm) · 회전 · 복제 · 삭제가 나와요. 넓은 화면은 오른쪽, 휴대폰은 아래 막대와 ⋯(더보기)에 있어요.",
       "책상 양옆과 앞쪽 바닥(점선 안)에도 놓을 수 있어요. 3D에서는 바닥에 놓여요.",
-      "⋯ 안의 뒤로 · 앞으로: 겹친 제품의 위아래 순서. 받침대보다 뒤로 보내면 받침대 밑에 들어가요.",
+      "뒤로 · 앞으로: 겹친 제품의 위아래 순서. 받침대보다 뒤로 보내면 받침대 밑에 들어가요.",
     ],
   },
   {
     icon: "link-outline",
     title: "제품 추가",
     lines: [
-      "장비 추가 옆 '링크': 제조사 제품 페이지 링크를 넣으면 이름·사진·크기를 가져와요. (쿠팡·네이버 스마트스토어는 지원하지 않아요)",
-      "장비 추가 옆 '3D 파일': .glb 파일을 올리면 그 모양 그대로 3D에 보여요. Sketchfab, Meshy 등에서 받을 수 있어요.",
+      "장비 목록 위 '링크': 제조사 제품 페이지 링크를 넣으면 이름·사진·크기를 가져와요. (쿠팡·네이버 스마트스토어는 지원하지 않아요)",
+      "장비 목록 위 '3D 파일': .glb 파일을 올리면 그 모양 그대로 3D에 보여요. Sketchfab, Meshy 등에서 받을 수 있어요.",
       "내 제품: 한 번 추가한 제품은 '내 제품'에 남아 다시 쓸 수 있어요.",
     ],
   },
@@ -26,7 +26,7 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
     icon: "cube-outline",
     title: "3D 보기",
     lines: [
-      "오른쪽 위 '3D' 버튼으로 전환해요.",
+      "책상 화면 오른쪽 위 '3D' 버튼으로 전환해요.",
       "빈 곳을 끌면 시점이 돌아가고, 제품을 끌면 옮겨져요.",
       "Shift를 누른 채 제품을 끌면 위아래로 띄워요.",
       "스크롤이나 트랙패드 핀치로 확대 · 축소해요.",
@@ -36,17 +36,17 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
   {
     icon: "desktop-outline",
     title: "모니터",
-    lines: ["모니터를 선택하고 ⋯를 누르면 세로로 돌리기(피벗), 틸트, 스위블, 높이를 조절할 수 있어요. 숫자를 직접 입력해도 돼요.", "모니터 암을 모니터 위에, 스피커를 스피커 받침대 위에 놓으면 결합돼요."],
+    lines: ["모니터를 선택하면 (휴대폰은 ⋯ 안에서) 세로로 돌리기(피벗), 틸트, 스위블, 높이를 조절할 수 있어요. 숫자를 직접 입력해도 돼요.", "모니터 암을 모니터 위에, 스피커를 스피커 받침대 위에, 헤드폰을 헤드폰 거치대 위에 놓으면 결합돼요. 제품을 누르면 나오는 '분리'로 다시 나눠요."],
   },
   {
     icon: "options-outline",
     title: "책상 설정",
-    lines: ["제품을 선택하지 않은 상태에서 아래 '책상 설정'을 누르면 책상 크기 · 상판과 의자 · 벽 색 · 바닥 · 창문(3D)을 바꿔요."],
+    lines: ["제품을 선택하지 않았을 때 나오는 '책상 설정'에서 책상 크기 · 상판과 의자 · 벽 색 · 바닥 · 창문(3D)을 바꿔요."],
   },
   {
     icon: "search-outline",
     title: "제품 찾기",
-    lines: ["아래 '제품 찾기' 탭에서 용도와 조건을 고르면 실제 제품이 나와요. 용도에 잘 맞는 제품이 먼저 보여요.", "'책상에 놓기'로 바로 올려 보세요."],
+    lines: ["'제품 찾기' 메뉴에서 용도와 조건을 고르면 실제 제품이 나와요. 용도에 잘 맞는 제품이 먼저 보여요.", "'책상에 놓기'로 바로 올려 보세요."],
   },
   {
     icon: "keypad-outline",
@@ -74,19 +74,19 @@ const SECTIONS: { icon: React.ComponentProps<typeof Ionicons>["name"]; title: st
 export function HelpModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable className="flex-1 items-center justify-center bg-black/30 px-6" onPress={onClose} accessibilityLabel="닫기">
+      <Pressable className="flex-1 items-center justify-center bg-black/60 px-6" onPress={onClose} accessibilityLabel="닫기">
         <Pressable className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-900" style={{ maxHeight: "85%" }} onPress={() => {}}>
           <View className="flex-row items-center border-b border-zinc-800 px-5 py-4">
             <Text className="flex-1 text-lg font-bold text-zinc-100">DeskBoard 사용법</Text>
             <Pressable onPress={onClose} hitSlop={8} accessibilityRole="button" accessibilityLabel="닫기">
-              <Ionicons name="close" size={20} color="#6b7280" />
+              <Ionicons name="close" size={20} color="#a3a6ad" />
             </Pressable>
           </View>
           <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
             {SECTIONS.map((s) => (
               <View key={s.title}>
                 <View className="flex-row items-center">
-                  <Ionicons name={s.icon} size={16} color="#0c7fc2" />
+                  <Ionicons name={s.icon} size={16} color="#a9c0ff" />
                   <Text className="ml-1.5 text-sm font-semibold text-zinc-100">{s.title}</Text>
                 </View>
                 {s.lines.map((l) => (
