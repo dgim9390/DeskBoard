@@ -6,11 +6,11 @@
 
 데스크보드 · 실제 치수 기반의 데스크 셋업 시뮬레이터
 
-<a href="https://deskboard-one.vercel.app"><img src="https://img.shields.io/badge/Open_in_Browser-6366F1?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open in Browser" height="40" /></a>&nbsp;&nbsp;<a href="https://github.com/dgim9390/DeskBoard/releases/latest"><img src="https://img.shields.io/badge/Download_for_macOS-27272A?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" height="40" /></a>
+<a href="https://deskboard-one.vercel.app"><img src="https://img.shields.io/badge/Open_in_Browser-A9C0FF?style=for-the-badge&logo=googlechrome&logoColor=10131C" alt="Open in Browser" height="40" /></a>&nbsp;&nbsp;<a href="https://github.com/dgim9390/DeskBoard/releases/latest"><img src="https://img.shields.io/badge/Download_for_macOS-27272A?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" height="40" /></a>
 
-[![Release](https://img.shields.io/github/v/release/dgim9390/DeskBoard?style=flat-square&color=6366F1&label=release)](https://github.com/dgim9390/DeskBoard/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS_(Apple_Silicon)_|_Web-27272A?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/dgim9390/DeskBoard?style=flat-square&color=A9C0FF&label=release)](https://github.com/dgim9390/DeskBoard/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS_(Apple_Silicon)_|_Web-27272A?style=flat-square)
 
-<img src="docs/demo.gif" width="760" alt="2D에서 키보드를 끌어 놓고 3D로 전환해 돌려 보는 DeskBoard 시연" />
+<img src="docs/demo.gif" width="760" alt="2D에서 헤드폰을 거치대에 끌어 걸고 3D로 전환해 돌려 보는 DeskBoard 시연" />
 
 </div>
 
@@ -36,7 +36,7 @@ DeskBoard는 이런 고민을 실제 치수로 미리 확인해 보기 위해 �
 - **링크로 실제 제품 추가**\
   제품 페이지 링크를 넣으면 이름, 대표 사진, 크기(가로 × 깊이 × 높이)를 자동으로 가져옵니다. 사진 배경은 자동으로 지워지고, 3D에서는 제품 종류에 맞는 모형으로 표시됩니다.
 
-- **60여 종의 장비**\
+- **70여 종의 장비**\
   모니터, 노트북, 키보드, 마우스부터 모니터 암, 받침대, 헤드폰 거치대, 조명, 소품까지 데스크 셋업에 쓰는 장비를 바로 꺼내 쓸 수 있습니다. 모니터 암이나 받침대는 장비와 결합됩니다.
 
 - **셋업 저장과 이미지 내보내기**\
